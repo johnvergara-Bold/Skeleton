@@ -89,7 +89,7 @@
 .err{position:absolute;left:-16px;top:-1.5px;width:393px;z-index:2;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(3.6px);backdrop-filter:blur(3.6px);border-radius:20px;padding:16px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;overflow:hidden}
 .eb{width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center}
 .et{font-weight:500;font-size:16px;line-height:20px;color:var(--ink)}
-.sk{display:block;flex:none;background:linear-gradient(100deg,#F3F4FB 0%,#F3F4FB 35%,#FBFBFE 50%,#F3F4FB 65%,#F3F4FB 100%) fixed;background-size:800px 100%;animation:shim 1.5s linear infinite}
+.sk{display:block;flex:none;background:#F3F4FB;animation:gpulse 1.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*.2s - 1.4s)}
 .skw{display:block;flex:none;background:#fff}
 @keyframes shim{from{background-position:-800px 0}to{background-position:0 0}}
 .nav{position:absolute;left:0;bottom:0;width:393px;height:110px;padding:24px 20px;background:rgba(255,255,255,.01);backdrop-filter:blur(16px);z-index:5}
@@ -110,8 +110,6 @@
 .spin{width:20px;height:20px;border-radius:50%;border:3px solid #F3F4FB;border-top-color:#FF2947}
 .ptr.on .spin{animation:rot .8s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
-.snack{position:absolute;left:16px;right:16px;bottom:128px;background:#121E6C;color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;line-height:20px;z-index:8;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s;font-family:Montserrat,system-ui,sans-serif}
-.snack.on{opacity:1;transform:none}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:22px}
 .panel h3{margin:0 0 8px;font-weight:600;font-size:14px;color:var(--brand)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
@@ -250,7 +248,7 @@ a.card:hover{border-color:var(--line)}
 .mp{position:relative;width:130px;height:230px;border-radius:16px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
 .mp i{position:absolute;left:12px;right:12px;border-radius:8px;display:block;font-style:normal}
 .mp .t{top:12px;height:12px;right:auto;width:60px;background:#B9BFDC}
-.mp .sk{background:#E3E6F3}.mp .ct{background:#B9C2EA}
+.mp .sk{background:#E3E6F3;animation:none}.mp .ct{background:#B9C2EA}
 .mp .bt{height:28px;border-radius:14px;background:#FFF2F4;border:1.5px solid #FF2947}
 .mp .gd{left:0;right:0;height:0;border-radius:0;border-top:2px dashed #121E6C}
 .mp .dl{left:auto;right:8px;font:700 10px/14px Montserrat,sans-serif;color:#EE424E;background:#fff;padding:0 5px;border-radius:6px}
@@ -426,6 +424,171 @@ a.card:hover{border-color:var(--line)}
 .mpa.no .m{height:0}.mpa.no .bt{top:48px}.mpa .lb.b{opacity:1}}
 .ljl,.step{font-weight:600}
 .fa,.arrow{font-weight:500}
+.wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wc{background:var(--surface);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.wc.w{grid-column:1/-1}
+.wc h3{margin:0;font-weight:500;font-size:24px;line-height:1.2;color:var(--text)}
+.wc p{font-size:14px;line-height:1.6;color:var(--muted);margin:0}
+.wl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wl li{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;font-size:13px;line-height:1.5;color:var(--muted)}
+.wl li span{display:block;min-height:7.5em}
+.wc>.wl{margin-top:auto}
+.wi{flex:none;width:84px;background:#fff;border-radius:16px;padding:8px}
+.wi svg{display:block;width:100%;height:auto}
+.wl li b{color:var(--text);font-weight:600}
+.wr{display:grid;grid-template-columns:1fr;gap:20px}
+.wr>div{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.wr b{font-weight:600;color:var(--brand);font-size:15px}
+@media(max-width:900px){.wg{grid-template-columns:1fr}}
+@media(max-width:560px){.wl,.wr{grid-template-columns:1fr}}
+.pg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.pcard{background:#fff;border:1px solid #E6E9F5;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 1px 2px rgba(18,30,108,.04)}
+.pch{display:flex;align-items:center;gap:12px;padding:20px 24px 16px}
+.pnum{flex:none;width:34px;height:34px;border-radius:50%;background:#121E6C;color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
+.pch h3{margin:0;flex:1;font-weight:500;font-size:20px;line-height:1.25;color:#121E6C}
+.prule{background:linear-gradient(90deg,#121E6C 20%,#3E2566 80%);color:#fff;padding:18px 24px}
+.prule .pl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.prule .pl svg{width:16px;height:16px}
+.prule p{margin:0;font-size:16px;line-height:1.55;font-weight:500}
+.pbody{display:flex;flex-direction:column;gap:18px;padding:22px 24px 24px;flex:1}
+.pb{display:flex;gap:14px;align-items:flex-start}
+.pi{flex:none;width:36px;height:36px;border-radius:12px;background:#EEF0FA;color:#121E6C;display:flex;align-items:center;justify-content:center}
+.pb h4,.pex h4{margin:0 0 4px;font-weight:600;font-size:14px;color:#121E6C}
+.pb p,.pex p{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
+.pb p a{color:var(--accent);font-weight:600}
+.pex{display:flex;gap:16px;align-items:center;background:#F7F8FB;border-radius:16px;padding:14px 16px;margin-top:auto}
+.pph{flex:none;width:56px}.pph svg{display:block;width:100%;height:auto}
+@media(max-width:900px){.pg2{grid-template-columns:1fr}}
+
+/* Anatomía: pantalla genérica, estados, etiquetas */
+.sg{display:block;margin:14px 0 2px;padding:0 12px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.gh{grid-column:1/-1;margin:10px 0 0;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tag.prop{background:transparent;border:1px dashed #9AA3D1;color:#4A5490;padding:1px 9px;font-size:11px;font-weight:600;margin-left:6px;vertical-align:middle}
+.top{gap:16px}
+.areas{flex-wrap:nowrap;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.areas::-webkit-scrollbar{display:none}
+.areas a{white-space:nowrap;padding:8px 12px}
+.top .brand,.top .ver{flex:none}
+.scr.gen{background:#F5F6F9;padding:24px 16px 32px;display:flex;flex-direction:column;gap:32px}
+.gm{--navy:#121E6C;--ink:#1E1E1E;--grey:#606060;--pink:#FF2947;--pinkbg:#FFF2F4;--sk:#E8EBF4;position:relative;display:flex;flex-direction:column;gap:8px;color:var(--ink);text-align:left;font-family:Montserrat,'Segoe UI',system-ui,sans-serif}
+.gcard{position:relative;background:#fff;border-radius:16px;padding:12px;overflow:hidden}
+.gm *{box-sizing:border-box;margin:0}
+.gm[data-m=g1] .gcard{height:150px}.gm[data-m=g2] .gcard{height:96px}.gm[data-m=g3] .gcard{height:100px}.gm[data-m=g4] .gcard{height:200px}
+.gm[data-m=g2] .gi,.gm[data-m=g3] .gi{justify-content:center}
+.gm .gi{height:100%;display:flex;flex-direction:column;gap:12px}
+.gk{display:block;flex:none;background:var(--sk)}
+.gt{font-weight:600;font-size:14px;line-height:20px;color:var(--ink)}
+.gm[data-state=skeleton] .gi{animation:gpulse 1.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*.2s - 1.4s)}
+@keyframes gpulse{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.gm .gi{animation:none!important}}
+.gm.swap{animation:fade .2s ease}
+.gm .errflat{height:100%;padding:0}
+.gm .gr2{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1}
+.gm .gc{display:flex;flex-direction:column;gap:12px}
+.gm .gcir{width:32px;height:32px;border-radius:50%;background:#B9C2EA}
+.gm .gpl{height:42px;border-radius:14px;background:#EEF0FA;color:var(--navy);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center}
+.gm .gtl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1}
+.gm .gti{display:flex;flex-direction:column;align-items:center;gap:8px}
+.gm .gsq{width:36px;height:36px;border-radius:10px;background:#EEF0FA}
+.gm .glb{font-size:12px;line-height:12px;color:var(--grey)}
+.gm[data-m=g3] .gi{padding-right:90px}
+.gm .g3l{display:flex;flex-direction:column;gap:12px}
+.gm .g3i{position:absolute;right:12px;top:12px;bottom:12px;width:74px;border-radius:14px}
+.gm .g3i.ok{background:#B9C2EA}
+.gm .gtx{font-size:13px;line-height:20px;color:var(--grey)}
+.gm .g4s{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gm .glb2{font-size:13px;line-height:20px;font-weight:600;color:var(--ink)}
+.gm .g4b{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}
+.gm .g4c{border-radius:14px}.gm .g4c.ok{background:#EEF0FA}
+.im2{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.im2 h4,.spec .im h4{margin:0 0 4px;font-size:12px;font-weight:600;color:var(--brand)}
+.im2 p,.spec .im p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.spec .sp2{margin-top:12px}
+.spec .im{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.g0o{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.g0o li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1.5px solid transparent;border-radius:16px;padding:12px 14px;transition:.25s}
+.g0o li b{display:block;font-weight:600;font-size:14px}.g0o li small{display:block;margin-top:2px;font-size:12px;line-height:1.5;color:var(--muted)}
+.g0o li[data-k=run]{border-color:var(--accent);background:var(--accent-soft)}
+.g0o li[data-k=done]{border-color:#1B8959;background:#fff}
+.gwrap{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.grp{min-width:0}.grp .gh{margin:0 0 12px}
+.grow{display:flex;gap:12px;align-items:stretch}
+.card.cm{width:188px;flex:none;padding:16px;display:flex;flex-direction:column}
+.card.cm .th{height:88px;margin-bottom:14px}
+.card.cm .th svg{width:92px;height:auto}
+.card.cm h3{font-size:14px;line-height:1.4;margin:0;min-height:2.8em}
+.card.cm .cf{margin-top:auto;padding-top:14px}
+
+/* Fallar y recuperar */
+.gmini{width:142px;height:300px;border-radius:14px;border:1px solid #E6E9F5;overflow:hidden;position:relative;background:#F5F6F9;flex:none}
+.gscale{width:393px;transform:scale(.36);transform-origin:0 0;position:relative}
+.gscale .scr.gen{width:393px}
+.gbanner{position:absolute;left:0;right:0;top:0;z-index:3;background:#121E6C;color:#fff;padding:10px 16px;font:600 14px/20px Montserrat,'Segoe UI',system-ui,sans-serif;text-align:center}
+.gfull{height:842px;justify-content:center;align-items:center}
+.gfull .errflat{height:auto}
+.fvis{display:flex;gap:16px;justify-content:center;align-items:flex-start;background:var(--panel);border-radius:16px;padding:16px;flex-wrap:wrap}
+.fvis figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fvis .arr{align-self:center;color:var(--muted)}
+.gcap{font-size:12px;color:var(--muted);text-align:center}
+.fb4{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pcard .pch h3 .tag.prop{margin-left:8px}
+.dq{background:#fff;border:1px solid #E6E9F5;border-radius:20px;padding:20px 24px}
+.dq>b{display:block;font-weight:500;font-size:20px;color:#121E6C}
+.dqo{display:flex;gap:24px;flex-wrap:wrap;margin-top:14px}
+.dqo span{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--text)}
+.vrows{display:grid;gap:10px}
+.vr{display:grid;grid-template-columns:190px 1fr auto auto;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:14px 18px;font-size:14px}
+.vr b{font-weight:600;color:#121E6C}.vr span{color:var(--muted)}
+.mdesc{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
+.msg{border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.msg.ok{background:#F1FAF5}.msg.bad{background:#FFF2F4}
+.msg p{margin:0;font-size:14px;line-height:1.5;color:var(--text)}
+@media(max-width:900px){.vr{grid-template-columns:1fr auto}.vr span{grid-column:1/-1;order:3}.fb4{grid-template-columns:1fr}}
+.gm.gcol{max-height:320px;transition:max-height .35s ease,opacity .3s ease,margin-bottom .35s ease}
+.gm.gcol.gone{max-height:0;opacity:0;margin-bottom:-32px;overflow:hidden}
+.gnet{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:#121E6C;color:#fff;font:600 14px/20px Montserrat,'Segoe UI',system-ui,sans-serif;transform:translateY(-100%);transition:transform .3s ease}
+.gnet.on{transform:none}.gnet.shake{animation:shk .4s}
+.gnb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:100px;background:#fff;color:#121E6C;font:600 13px/16px Montserrat,'Segoe UI',system-ui,sans-serif}
+.gnb svg{width:16px;height:16px}.gnb.ld svg{animation:rot .9s linear infinite}
+.gnb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.errlg .eh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.errlg .et{margin:0;font-weight:500;font-size:24px;line-height:1.2;color:#121E6C}
+.errlg .efacts{margin-bottom:14px}
+.errlg .ehint{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#fff;border:1px dashed #9AA3D1;font-size:13px;line-height:1.5;color:#4A5490}
+.errlg .eopts{margin-bottom:6px}
+.dqb{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:100px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--text);transition:.2s}
+.dqb:hover{border-color:#9AA3D1}.dqb[aria-pressed=true]{border-color:#121E6C;background:#EEF0FA}
+.dqb:focus-visible{outline:3px solid var(--accent)}
+.pcard[data-f]{transition:opacity .25s ease,box-shadow .25s ease}
+.pcard.hot{box-shadow:0 0 0 2px #121E6C}.pcard.dim{opacity:.4}
+.vchips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.vchip{padding:8px 18px;border-radius:100px;font-weight:600;font-size:14px;color:var(--brand);background:var(--surface);border:1px solid var(--line)}
+.vchip:hover{background:var(--chip)}
+.vchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.ficha{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.fcard{background:#fff;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--muted)}
+.fcard b{display:block;font-weight:600;color:var(--text)}
+.mnrs,.mnv{display:grid;gap:10px}
+.mnr{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.5}
+.mnr .tag{flex:none}
+.mnv .ck{background:#fff;border-radius:14px;padding:12px 16px;margin:0}
+.mnp{display:flex;gap:14px;align-items:center}
+.mnp .pbar{flex:1}
+.tlv{list-style:none;margin:0;padding:0}
+.tls{display:grid;grid-template-columns:230px 20px minmax(0,1fr);gap:0 24px;padding-bottom:28px}
+.tls:last-child{padding-bottom:0}
+.tll{display:flex;gap:14px;align-items:flex-start}
+.tli{flex:none;width:48px;height:48px;border-radius:50%;background:#EEF0FA;color:var(--brand);display:grid;place-items:center}
+.tll small{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tll b{display:block;font-weight:500;font-size:19px;line-height:1.3;color:var(--text);margin-top:2px}
+.tlm{position:relative}
+.tlm::before{content:"";position:absolute;left:50%;top:18px;bottom:-28px;width:2px;background:#C9CEE6;transform:translateX(-50%)}
+.tls:last-child .tlm::before{display:none}
+.tld{position:absolute;left:50%;top:14px;width:14px;height:14px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px #fff;transform:translateX(-50%)}
+.tlr{background:var(--surface);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.tlr>p{margin:0;font-size:14px;color:var(--muted)}
+.mnr a,.note a{color:#0A53A5;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.tls{grid-template-columns:1fr;gap:12px}.tlm{display:none}}
 </style>
 </head>
 <body>
@@ -515,9 +678,42 @@ const hdrHTML=()=>`<div class="stat">${ICONS.status}</div><div class="hh"><div c
 const tabsHTML=()=>`<div class="tabs"><span class="tab on"><span class="ti">Tu dinero</span></span><span class="tab">Tarjetas</span><span class="tab last">Bolsillos</span></div>`;
 const navHTML=(c='Cuenta')=>`<div class="nav"><div class="nbar">${[['wallet',c,1],['plus','Ventas',0],['coin','Crédito',0],['yield','Inversión',0]].map(([i,l,a])=>`<div class="ni${a?' on':''}">${ic(i)}<span>${l}</span></div>`).join('')}</div></div>`;
 function screenHTML(states,{nav=true,pb=158.5}={}){
-  return `<div class="scr" style="padding-bottom:${pb}px">${fxHTML()}${hdrHTML()}<div class="body">${tabsHTML()}${ORDER.map(m=>`<section class="mod" data-m="${m}" data-state="${states[m]}">${modInner(m,states[m])}</section>`).join('')}</div>${nav?navHTML():''}</div>`;
+  return `<div class="scr" style="padding-bottom:${pb}px">${fxHTML()}${hdrHTML()}<div class="body">${tabsHTML()}${ORDER.map(m=>`<section class="mod" data-m="${m}" data-state="${states[m]}" style="--i:${ORDER.indexOf(m)}">${modInner(m,states[m])}</section>`).join('')}</div>${nav?navHTML():''}</div>`;
 }
 const allS=s=>Object.fromEntries(ORDER.map(m=>[m,s]));
+
+const ETY=[
+ {n:'Falla del servicio',st:'A',hint:'Toca el ícono de actualizar del módulo.',f:[['¿Qué pasó?','El servicio responde con un error.'],['¿Qué ve?','El aviso de error en el módulo, al instante.'],['¿Qué puede hacer?','Tocar el ícono de actualizar.'],['¿Cómo se reintenta?','Se recarga solo ese módulo.']]},
+ {n:'Sin respuesta',st:'A',hint:'El módulo espera 7 s* y pasa al error; luego toca el ícono.',f:[['¿Qué pasó?','El servicio no responde en 7 s*.'],['¿Qué ve?','El skeleton pasa al mismo aviso de error.'],['¿Qué puede hacer?','Tocar el ícono de actualizar.'],['¿Cómo se reintenta?','Se recarga solo ese módulo.']]},
+ {n:'Sin conexión',st:'P',hint:'Toca «Reintentar» en el aviso de arriba.',f:[['¿Qué pasó?','El dispositivo no tiene red.'],['¿Qué ve?','Un aviso propio, distinto a «cargando»; se conservan los datos previos.'],['¿Qué puede hacer?','Reintentar cuando vuelva la red.'],['¿Cómo se reintenta?','Desde el aviso, se actualizan todos los módulos.']]},
+ {n:'Estado vacío',st:'D',hint:'Cambia entre mostrar el módulo vacío u ocultar la sección.',f:[['¿Qué pasó?','El servicio responde, pero sin datos.'],['¿Qué ve?','Por definir: el módulo vacío o la sección oculta.'],['¿Qué puede hacer?','Nada: no es una falla.'],['¿Cómo se reintenta?','No aplica.']]}];
+/* ---------- Pantalla genérica (sin datos de un producto) ---------- */
+const GM=['g1','g2','g3','g4'];
+const gS=s=>Object.fromEntries(GM.map(m=>[m,s]));
+const gb=(w,h,r)=>`<i class="gk" style="width:${w};height:${h};border-radius:${r||'100px'}"></i>`;
+function gInner(m,s,t){
+  t=t||'Título del módulo';
+  const hd=m==='g1'?'':head(t,false);
+  const card=c=>`${hd}<div class="gcard">${c}</div>`;
+  if(s==='empty') return card(`<div class="errflat" role="group" aria-label="Sin información"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#EEF0FA"/><path d="M14 24h16M18 18h8" stroke="#121E6C" stroke-width="2" stroke-linecap="round"/></svg><p class="cmsg">Aún no hay información</p></div>`);
+  if(s==='error') return card(`<div class="errflat" role="group" aria-label="Error al cargar este módulo"><button class="cbtn" type="button" aria-label="Reintentar" tabindex="-1">${ic('update')}</button><p class="cmsg">Hubo un error al cargar esta sección</p></div>`);
+  const sl=s==='skeleton';
+  if(m==='g1') return card(sl
+    ? `<div class="gi">${gb('140px','20px')}<div class="gr2">${[0,1].map(()=>`<div class="gc">${gb('32px','32px','50%')}${gb('100%','42px','14px')}</div>`).join('')}</div></div>`
+    : `<div class="gi"><b class="gt">Dato principal</b><div class="gr2">${['Acción A','Acción B'].map(x=>`<div class="gc"><i class="gcir"></i><span class="gpl">${x}</span></div>`).join('')}</div></div>`);
+  if(m==='g2') return card(sl
+    ? `<div class="gi"><div class="gtl">${[0,1,2].map(()=>`<div class="gti">${gb('36px','36px','10px')}${gb('72px','10px')}</div>`).join('')}</div></div>`
+    : `<div class="gi"><div class="gtl">${[1,2,3].map(n=>`<div class="gti"><i class="gsq"></i><span class="glb">Opción ${n}</span></div>`).join('')}</div></div>`);
+  if(m==='g3') return card(sl
+    ? `<div class="gi"><div class="g3l">${gb('100%','20px')}${gb('100%','20px')}</div></div><i class="gk g3i"></i>`
+    : `<div class="gi"><span class="gtx">Texto de apoyo con la información principal del módulo.</span></div><i class="g3i ok"></i>`);
+  return card(sl
+    ? `<div class="gi"><div class="g4s">${gb('100%','20px')}${gb('100%','20px')}</div><div class="g4b"><i class="gk g4c"></i><i class="gk g4c"></i></div></div>`
+    : `<div class="gi"><div class="g4s"><span class="glb2">Subtítulo A</span><span class="glb2">Subtítulo B</span></div><div class="g4b"><i class="g4c ok"></i><i class="g4c ok"></i></div></div>`);
+}
+function gScreenHTML(states){
+  return `<div class="scr gen">${GM.map((m,i)=>states[m]==='hidden'?'':`<section class="gm" data-m="${m}" data-state="${states[m]}" style="--i:${i}">${gInner(m,states[m])}</section>`).join('')}</div>`;
+}
 
 
 /* ---------- Guía ---------- */
@@ -525,37 +721,39 @@ const $=id=>document.getElementById(id);
 const FIG='https://www.figma.com/design/7JBlk7qLM6FCUPyKX6gqVM/Super-app-2.0?node-id=';
 const AREAS=[['empezar','Empezar'],['fundamentos','Fundamentos'],['estados','Estados'],['patrones','Patrones'],['impl','Implementación']];
 const AINFO={empezar:'Qué es esta guía y qué se decidió.',fundamentos:'Reglas que valen para toda la app.',estados:'Cada caso con su ejemplo visual.',patrones:'Cómo se combinan los estados.',impl:'Para diseño y desarrollo.'};
-const ST={A:['Acordado','ok'],P:['Propuesto','info'],D:['Por definir','bad']};
+const ST={A:['Obligatorio','ok','Se debe cumplir'],P:['Recomendado','info','Se recomienda; si se ajusta, se documenta'],D:['Por definir','bad','Decisión pendiente']};
 const tag=s=>s?`<span class="tag ${ST[s][1]}">${ST[s][0]}</span>`:'';
 const stub=(id,a,t,st,s,c)=>({id,a,t,st,s,k:'stub',c});
 const PG=[
- {id:'decisiones',a:'empezar',t:'Registro de decisiones',k:'dec',s:'Qué está acordado, propuesto y por definir.'},
- {id:'principios',a:'fundamentos',t:'Principios',st:'A',k:'prin',s:'Siete reglas que guían todos los casos.'},
- {id:'tiempos',a:'fundamentos',t:'Tiempos',st:'D',k:'time',s:'Cuándo se ve el skeleton, cuándo es lento y cuándo es error.'},
- {id:'layout',a:'fundamentos',t:'Sin saltos de layout',st:'A',k:'lay',s:'El skeleton mide lo mismo que el contenido.'},
- {id:'animacion',a:'fundamentos',t:'Animación',st:'D',k:'anim',s:'Una sola animación para toda la app.'},
+ {id:'decisiones',a:'empezar',t:'Registro de decisiones',k:'dec',s:'Qué es obligatorio, qué se recomienda y qué está por definir.'},
+ {id:'progresivas-general',t:'Cargas progresivas',st:'P',k:'prog0',s:'Lo que depende de otro dato carga primero; lo independiente, en paralelo.'},
+ {id:'principios',a:'fundamentos',t:'Principios',st:'A',k:'prin',s:'Cinco reglas que guían todos los casos.'},
+ {id:'tiempos',a:'fundamentos',t:'Tiempos y carga lenta',st:'D',k:'time',s:'Cuándo se nota la espera, cuándo es lenta y cuándo pasa a error con reintento.'},
+ {id:'layout',a:'fundamentos',t:'Sin saltos bruscos de layout',st:'P',k:'lay',s:'El skeleton se parece al contenido; si cambia, el salto es mínimo y suave.'},
+ {id:'animacion',a:'fundamentos',t:'Animación',st:'A',k:'anim',s:'Pulso constante, el mismo en todos los skeletons de la app.'},
  {id:'skeleton',a:'estados',t:'Skeleton de carga',st:'A',k:'phone',s:'Cada módulo muestra su forma mientras carga.',
-  ph:{states:allS('skeleton'),pb:158.5},
-  pins:[['.tabs, .nav',1,'Tabs y navegación'],['[data-m=dash]',2,'Skeleton con la forma del contenido'],['[data-m=mov]',3,'Título visible desde el inicio'],['[data-m=prod]',4,'Cada módulo se resuelve solo']],
-  specs:[['Todos','Elementos con skeleton','Todo elemento que depende de datos usa skeleton; no hay spinners sueltos en los módulos.'],['Por módulo','Resolución independiente','Cada módulo cambia a su contenido cuando responde su servicio, sin esperar a los demás.'],['Desde el inicio','Títulos de sección','Se ven de inmediato en los módulos con título propio, como Movimientos.'],['Mismo alto','Tamaño del skeleton','Debe medir lo mismo que el contenido final para que nada se mueva al cargar.'],['Por definir','Animación','Falta elegir entre pulso y barrido y unificarla en toda la app.']],
+  ph:{gen:true,states:gS('skeleton')},
+  pins:[['[data-m=g1]',1,'Skeleton con la forma del contenido'],['[data-m=g2] .sh',2,'Título visible desde el inicio'],['[data-m=g4]',3,'Cada módulo se resuelve solo']],
+  specs:[['Todos','Elementos con skeleton','Todo elemento que depende de datos usa skeleton; no hay spinners sueltos en los módulos.','A','Cada componente con datos tiene su versión skeleton.'],['Por módulo','Resolución independiente','Cada módulo cambia a su contenido cuando responde su servicio, sin esperar a los demás.','A','Estado de carga y de error por módulo, sin loader global.'],['Desde el inicio','Títulos de sección','Se ven de inmediato en los módulos con título propio.','A','Los títulos se pintan sin esperar a ningún servicio.'],['Parecido','Tamaño del skeleton','Se parece al contenido final en forma y tamaño; si el contenido varía, el cambio es leve y suave.','P','Altura reservada por módulo para el caso más común.'],['Pulso','Animación','Todos los skeletons pulsan sin pausas, en cascada de arriba hacia abajo.','A','Una sola animación de pulso compartida por todos los skeletons; respeta «Reducir movimiento».']],
   dec:[['A','Skeleton en todos los elementos, sin spinners sueltos'],['A','Cada módulo carga por separado'],['A','Títulos desde el inicio en módulos con título propio'],['D','Cuándo aparece el skeleton (umbral)']],
-  fig:'5683-35484',rel:['tiempos','layout','animacion']},
+  rel:['tiempos','layout','animacion']},
  {id:'contenido',a:'estados',t:'Contenido cargado',st:'A',k:'phone',play:true,s:'Cada módulo aparece al llegar su respuesta.',
-  ph:{states:allS('loaded'),pb:158.5},
-  pins:[['[data-m=dash]',1,'Datos reales por módulo'],['[data-m=carr]',2,'Módulo que solo algunos ven: el aviso «Ya validamos tu información»'],['[data-m=mov]',3,'Mismo orden que el skeleton'],['[data-m=prod]',4,'Sin recargar toda la pantalla']],
-  specs:[['Por módulo','Aparición','Cada módulo muestra su contenido apenas llega su respuesta.'],['200 ms*','Transición','Cambio suave del skeleton al contenido; valor del prototipo, por validar.'],['Mismo orden','Estructura','El contenido conserva el orden y la posición que tenía el skeleton.'],['Sin skeleton','Al refrescar','Con pull-to-refresh se conserva el contenido y se usa el indicador nativo (propuesto).']],
-  dec:[['A','Cargas progresivas, sin loaders de pantalla completa'],['P','Pull-to-refresh nativo, sin skeleton sobre contenido'],['A','Lo que ya está listo se puede usar mientras carga']],
-  fig:'5683-35767',rel:['skeleton','casos']},
- {id:'casos',a:'fallar',t:'Casos de error',st:'P',k:'cases',s:'Elige un caso y pruébalo en el home completo: carga, error, reintento y pull-to-refresh.'},
- stub('carga-lenta','estados','Carga lenta','D','Qué se muestra cuando tarda más de lo esperado.',['Umbral','Mensaje','Cuándo pasa a error']),
- stub('sin-conexion','estados','Sin conexión','P','Estado propio, distinto a «cargando».',['Aviso global','Datos previos','Reintento']),
- stub('actualizacion','estados','Actualización','P','Pull-to-refresh con indicador nativo.',['Indicador nativo','Sin skeleton','Aviso si falla']),
- {id:'progresivas',a:'llegar',t:'Cargas progresivas',st:'P',k:'prog',s:'Los servicios cargan por etapas y cada módulo aparece cuando llega su respuesta.'},
+  ph:{gen:true,states:gS('loaded')},
+  pins:[['[data-m=g1]',1,'Datos reales por módulo'],['[data-m=g2]',2,'Mismo orden que el skeleton'],['[data-m=g4]',3,'Sin recargar toda la pantalla']],
+  specs:[['Por módulo','Aparición','Cada módulo muestra su contenido apenas llega su respuesta.','A','Reemplazar el skeleton del módulo al recibir su respuesta, sin esperar al resto.'],['200 ms*','Transición','Cambio suave del skeleton al contenido; valor del prototipo, por validar.','P','Transición corta de opacidad, sin mover los elementos de lugar.'],['Mismo orden','Estructura','El contenido conserva el orden y la posición que tenía el skeleton.','A','Mantener en el contenido el orden de los elementos del skeleton.'],['Con skeleton','Al refrescar','Con pull-to-refresh, los módulos vuelven a mostrar su skeleton hasta que llegan los datos nuevos.','A','Al refrescar, cada módulo vuelve a su estado de carga; el indicador de refresco es el nativo.']],
+  dec:[['A','Cargas progresivas, sin loaders de pantalla completa'],['A','Pull-to-refresh nativo; tras refrescar, los módulos muestran skeleton'],['A','Lo que ya está listo se puede usar mientras carga']],
+  rel:['skeleton','casos']},
+ {id:'error-mostrar',t:'¿Qué error mostrar?',st:'P',k:'errw',s:'Error en el módulo o pantalla completa: cuál usar y cuándo.'},
+ {id:'tipos-error',t:'Tipos de error',st:'P',k:'errt',s:'Cómo se ve cada tipo, qué puede hacer la persona y cómo se reintenta.'},
+ {id:'cuando-error',t:'¿Cuándo ocurre cada error?',st:'D',k:'errv',s:'La causa de cada tipo y los valores que lo disparan.'},
+ {id:'mensajes',t:'Mensajes de error',st:'P',k:'errm',s:'Criterios para escribir el mensaje y ejemplos de cómo sí y cómo no.'},
+ {id:'casos',a:'fallar',t:'Casos de error · Home de Cuenta',st:'P',k:'cases',s:'Elige un caso y pruébalo en el home completo: carga, error, reintento y pull-to-refresh.'},
+ {id:'por-que',a:'empezar',t:'Por qué cargamos así',k:'why',nohead:true,s:'El problema que resuelve la guía y las palabras que usamos.'},
+ stub('actualizacion','estados','Actualización','P','Pull-to-refresh con indicador nativo; después, los módulos muestran skeleton.',['Indicador nativo','Skeleton tras refrescar','Aviso si falla']),
+ {id:'progresivas',a:'llegar',t:'Cargas progresivas · Home de Cuenta',st:'P',k:'prog',s:'El orden de carga del home de Cuenta, etapa por etapa.'},
  stub('imagenes','patrones','Imágenes e íconos','P','Placeholder mientras carga y fallback si falla.',['Placeholder','Fallback','Tamaño reservado']),
  {id:'controles',a:'patrones',t:'Botones y listas',st:'P',k:'btn',s:'Loader dentro del botón y scroll infinito.'},
- {id:'orden',a:'impl',t:'Orden de carga por producto',st:'D',k:'order',s:'Qué servicio carga primero en cada producto.'},
- {id:'checklist',a:'construir',t:'Checklist para desarrollo',st:'D',k:'chk',s:'La base de lo que el equipo debe recopilar al construir un skeleton.'},
- {id:'referentes',a:'impl',t:'Referentes',k:'refs',s:'Fuentes que respaldan la guía.'}
+ {id:'manual',a:'construir',t:'Manual del proceso',k:'manual',s:'Qué validar antes, durante y después de construir un skeleton.'},
 ];
 const FLOWS=[
  ['Navegación inicial',{stages:[[['Servicio de verticales',['Barra de navegación','Verticales del usuario'],'Bloquea la navegación','P']]],note:'Tras autenticar se muestra el skeleton con los títulos de la sección (acordado).'}],
@@ -574,22 +772,10 @@ function flowHTML(f){
   (f.steps?`<h2 style="margin:26px 0 12px">Paso a paso</h2><ol class="osteps">${f.steps.map((t,i)=>`<li><span class="pn">${i+1}</span><div>${t}</div></li>`).join('')}</ol>`:'')+
   (f.note?`<div class="note"><b>!</b> ${f.note}</div>`:'');
 }
-const CKG=[
- ['Por cada servicio',[['Servicio y módulo que alimenta','El nombre del servicio y qué módulos de la pantalla llena.'],['Dependencias y etapa','De qué servicio o dato depende (por ejemplo, un ID) y en qué etapa carga.'],['Paralelismo','Si puede cargar al mismo tiempo que otros servicios.'],['Prioridad','Qué es crítico para armar la pantalla y qué puede esperar.']]],
- ['Cuando falla',[['Tipo de falla','Crítica (pantalla completa) o solo del módulo.'],['Reintento','Manual, automático y cuántos intentos.']]],
- ['Tiempos',[['Promedio y percentil alto','Pedir p90 o p99, no solo el promedio.'],['Tiempo máximo de espera','Hasta cuándo se espera antes de mostrar el error.']]],
- ['Precarga y estados',[['Qué se puede guardar o precargar','Datos que evitan una etapa en las cargas siguientes.'],['Características del módulo','Si tiene título propio, si es condicional o si puede venir vacío.']]],
- ['Escenarios de prueba',[['Casos a probar','Tipos de usuario, sin conexión, red lenta y tiempo agotado.']]]];
-function chkHTML(p){
-  return phead(p)+`<div class="pnl"><div class="sech" style="margin-bottom:6px"><h2 style="margin:0">Qué recopilar</h2><span class="tag neutral ckcount">0 completados</span></div><p class="ssum" style="margin:0 0 14px">Por cada servicio, antes de construir un skeleton.</p><div class="pbar"><i class="pfill"></i></div><div class="ckgrid">${CKG.map(([g,its],gi)=>`<div class="ckg"><div class="gh2"><span class="pn">${gi+1}</span><h3>${g}</h3></div>${its.map(([t,h])=>`<label class="ck"><input type="checkbox"><div><b>${t}</b><small>${h}</small></div></label>`).join('')}</div>`).join('')}</div></div>`;
-}
-const REFS=[['Apple HIG · Loading','https://developer.apple.com/design/human-interface-guidelines/loading','Mostrar algo de inmediato y dejar hacer otras cosas.'],
- ['NN/g · Skeleton Screens 101','https://www.nngroup.com/articles/skeleton-screens/','Cuándo usar skeleton, spinner o barra de progreso.'],
- ['NN/g · Response Times','https://www.nngroup.com/articles/response-times-3-important-limits/','Los límites de 0,1, 1 y 10 segundos.'],
- ['Tim Kadlec · Effective Skeleton Screens','https://timkadlec.com/remembers/2020/11/skeleton-screens/','Progreso incremental y expectativas que coinciden.'],
- ['Carbon · Loading','https://www.carbondesignsystem.com/building-blocks/core/patterns/loading','Skeleton por contenedor y carga progresiva.'],
- ['Uber Base','https://base.uber.com/6d2425e9f/p/556814-components/b/2386f2','Estructura de navegación y plantilla de páginas.']];
 const DEC=[
+  ['P','Regla de error: si la pantalla se puede usar sin el módulo, error en el módulo; si no, error crítico','Propuesta'],
+  ['A','El estado vacío es un tipo de error propio, distinto de una falla','Equipo'],
+  ['A','Estados de la guía: Obligatorio, Recomendado y Por definir','Equipo'],
  ['A','Cargas progresivas y skeletons; sin loaders de pantalla completa','Reunión 29-oct'],
  ['A','Un skeleton por componente independiente','Reunión 29-oct'],
  ['A','Componente estándar de error y recarga por módulo','Reunión 29-oct'],
@@ -597,21 +783,21 @@ const DEC=[
  ['A','Cada módulo carga por separado, con alternativa si su servicio falla','Equipo'],
  ['A','Títulos desde el inicio, solo en módulos con título propio','Equipo'],
  ['A','Lo precargable o sin error se puede usar mientras carga','Equipo'],
- ['A','Sin saltos de layout: skeleton con el mismo alto que el contenido','Equipo'],
+ ['P','Sin saltos bruscos: el skeleton se parece al contenido y el cambio es leve y suave','Equipo'],
  ['A','Probar la guía con usuarios','Equipo'],
  ['A','Error general si falla el servicio de depósitos','Reunión 20-oct'],
  ['A','Unificar la animación de los skeletons','Reunión 20-oct'],
- ['P','Pull-to-refresh nativo, sin skeleton sobre contenido existente','Propuesta'],
+ ['A','Pull-to-refresh nativo; tras refrescar, los módulos muestran skeleton','Equipo'],
  ['P','Loader dentro del botón que además lo bloquea','Propuesta'],
  ['P','Scroll infinito con loader pequeño al final','Propuesta'],
  ['P','Placeholder y fallback de imágenes','Propuesta'],
  ['P','Sin conexión como estado propio','Propuesta'],
- ['D','Umbral de 3 s: qué mide (skeleton, lento o error)','Pendiente'],
+ ['D','Umbrales de ejemplo: 3 s carga lenta y 7 s error con reintento; se definen con datos reales','Pendiente'],
  ['D','Reintento automático y máximo de reintentos','Pendiente'],
- ['D','Animación elegida: pulso o barrido','Pendiente'],
+ ['A','Animación del skeleton: pulso constante, en cascada de arriba hacia abajo','Equipo'],
+  ['D','Fecha para decidir los tiempos','Pendiente'],
  ['A','Módulos que solo algunos ven: el skeleton hace una transición al tamaño del contenido, solo durante la carga','Equipo'],
  ['A','Diseño del error por módulo: ícono de actualización y mensaje','Equipo'],
- ['D','Toast o pantalla completa','Pendiente'],
  ['D','Estado vacío o sección oculta','Pendiente'],
  ['D','Corregir alturas del skeleton en Figma','Pendiente'],
  ['D','Medir tiempos de respuesta y de carga','Pendiente'],
@@ -645,56 +831,66 @@ const TH={idea:'<circle cx="22" cy="22" r="7" opacity=".5"/><rect x="36" y="18" 
  refresh:'<path d="M84 34a28 28 0 1 0 4 20" fill="none" stroke-width="3.5" stroke-linecap="round" style="stroke:currentColor"/><path d="M88 18v18H70" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:currentColor"/>',
  ctx:'<rect x="18" y="16" width="48" height="48" rx="12" opacity=".25"/><rect x="48" y="26" width="48" height="48" rx="12" opacity=".5"/>',
  gen:'<rect x="16" y="18" width="88" height="10" rx="5" opacity=".3"/><rect x="16" y="38" width="88" height="10" rx="5" opacity=".2"/><rect x="16" y="58" width="56" height="10" rx="5" opacity=".2"/>'};
-const THK={principios:'idea',tiempos:'time',animacion:'anim',layout:'lay',skeleton:'sk',contenido:'ok',casos:'err2','carga-lenta':'slow','sin-conexion':'off',actualizacion:'refresh',progresivas:'steps',imagenes:'img',playground:'play',reintento:'refresh',controles:'btn',orden:'flow',checklist:'check',decisiones:'list',referentes:'refs'};
+const THK={manual:'check','por-que':'ctx','por-producto':'flow',principios:'idea','progresivas-general':'steps',tiempos:'time','error-mostrar':'crit','tipos-error':'err2','cuando-error':'time',mensajes:'idea',animacion:'anim',layout:'lay',skeleton:'sk',contenido:'ok',casos:'err2','carga-lenta':'slow','sin-conexion':'off',actualizacion:'refresh',progresivas:'steps',imagenes:'img',playground:'play',reintento:'refresh',controles:'btn',orden:'flow',checklist:'check',decisiones:'list',referentes:'refs'};
 const thumb=id=>`<div class="th"><svg width="120" height="84" viewBox="0 0 120 84" fill="#6C759F" style="color:#6C759F">${TH[THK[id]||id]||TH.gen}</svg></div>`;
 const CH=[
- {id:'definir',n:'Definir',q:'¿Qué buscamos?',d:'Los principios que guían cada decisión de carga.',secs:['principios']},
- {id:'esperar',n:'Esperar',q:'¿Qué ve mientras carga?',d:'Skeleton, tiempos y animación para que la espera se sienta corta y estable.',secs:['skeleton','tiempos','animacion','layout','carga-lenta']},
- {id:'llegar',n:'Llegar',q:'¿Cómo aparece el contenido?',d:'El paso del skeleton al contenido, por módulo y por etapas.',secs:['contenido','progresivas','imagenes']},
- {id:'fallar',n:'Fallar y recuperar',q:'¿Qué pasa si algo falla y cómo se recupera?',d:'Cada error con su ejemplo, su especificación y su reintento, para probarlos en pantalla.',secs:['casos','sin-conexion','actualizacion','controles']},
- {id:'construir',n:'Construir',q:'¿Cómo se implementa?',d:'Orden de carga, lista de verificación, decisiones y referentes.',secs:['orden','checklist','decisiones','referentes']}];
+ {id:'porque',n:'Por qué cargamos así',q:'¿Por qué cargamos así?',d:'El problema que resuelve la guía y las palabras que usamos.',secs:['por-que'],nocards:true},
+ {id:'definir',n:'Principios',q:'¿Qué buscamos?',d:'Los principios que guían cada decisión de carga.',secs:['principios']},
+ {id:'anatomia',n:'Anatomía de una carga',q:'¿Cómo es una carga, paso a paso?',d:'Del orden de carga al contenido final: skeleton, tiempos y transición.',secs:['progresivas-general','skeleton','animacion','tiempos','contenido','layout','controles','imagenes']},
+ {id:'fallar',n:'Fallar y recuperar',q:'¿Qué pasa si algo falla y cómo se recupera?',d:'Qué error mostrar, cómo se ve cada tipo y cómo se recupera la persona.',secs:['error-mostrar','tipos-error','cuando-error','mensajes','actualizacion']},
+ {id:'construir',n:'Construir',q:'¿Cómo se implementa?',d:'Manual del proceso y registro de decisiones.',secs:['manual','decisiones']},
+ {id:'producto',n:'Aplicación por producto',q:'¿Cómo se aplica en cada producto?',d:'El detalle de cada vertical: Banking, Pagos y Crédito.',secs:['progresivas','casos'],nocards:true,verts:[{id:'banking',n:'Banking',secs:['progresivas','casos']},{id:'pagos',n:'Pagos',secs:[]},{id:'credito',n:'Crédito',secs:[]}]}];
 const CHOF=Object.fromEntries(CH.flatMap(c=>c.secs.map(x=>[x,c.id])));
-const CHK={definir:'idea',esperar:'sk',llegar:'ok',fallar:'err2',construir:'flow'};
+const CHK={porque:'ctx',producto:'flow',definir:'idea',anatomia:'sk',fallar:'err2',construir:'check'};
 const secOf=id=>PG.find(p=>p.id===id);
+const secsOf=(ch,v)=>{const z=ch.verts&&ch.verts.find(y=>y.id===v);return z?z.secs:ch.secs;};
+Object.entries({'progresivas-general':'1 · Orden',skeleton:'2 · Mientras carga',animacion:'2 · Mientras carga',tiempos:'3 · Si tarda',contenido:'4 · Cuando llega',layout:'4 · Cuando llega',controles:'Otros estados',imagenes:'Pendiente'}).forEach(([id,g])=>{const p=secOf(id);if(p)p.g=g;});
 const pageLink=p=>`#/${CHOF[p.id]}/${p.id}`;
-const statusBar=ps=>{const c={A:0,P:0,D:0};ps.forEach(p=>p.st&&c[p.st]++);const n=c.A+c.P+c.D||1;return `<div class="sbar" title="Acordado ${c.A} · Propuesto ${c.P} · Por definir ${c.D}">${['A','P','D'].map(k=>`<i class="${ST[k][1]}" style="width:${c[k]/n*100}%"></i>`).join('')}</div>`;};
+const statusBar=ps=>{const c={A:0,P:0,D:0};ps.forEach(p=>p.st&&c[p.st]++);const n=c.A+c.P+c.D||1;return `<div class="sbar" title="Obligatorio ${c.A} · Recomendado ${c.P} · Por definir ${c.D}">${['A','P','D'].map(k=>`<i class="${ST[k][1]}" style="width:${c[k]/n*100}%"></i>`).join('')}</div>`;};
 const areaName=a=>(AREAS.find(x=>x[0]===a)||[])[1];
 
-function route(){const h=decodeURIComponent(location.hash.replace(/^#\/?/,''));const [c,x]=h.split('/');return {c:CH.some(y=>y.id===c)?c:null,s:x||null};}
-function drawChrome(c,sid){
+const ALIAS={esperar:'anatomia',llegar:'anatomia'};
+function route(){const h=decodeURIComponent(location.hash.replace(/^#\/?/,''));let [c,x]=h.split('/');
+  if(x&&CHOF[x]) c=CHOF[x]; else if(ALIAS[c]) c=ALIAS[c];
+  const ch=CH.find(y=>y.id===c),vz=ch&&ch.verts&&(ch.verts.find(y=>y.id===x)||ch.verts.find(y=>y.secs.includes(x))||ch.verts[0]);
+  return {c:ch?c:null,s:x&&CHOF[x]?x:null,v:vz?vz.id:null};}
+function drawChrome(c,sid,v){
   $('areas').innerHTML=CH.map((x,i)=>`<a href="#/${x.id}" class="${x.id===c?'on':''}" ${x.id===c?'aria-current="step"':''}><span class="sn">${i}</span>${x.n}</a>`).join('');
   const ch=CH.find(x=>x.id===c);
+  let lg='';const gh=p=>p.g&&p.g!==lg?(lg=p.g,`<span class="sg">${p.g}</span>`):'';
   document.querySelector('.shell').classList.toggle('nosb',!ch);
-  $('side').innerHTML=ch?`<div class="sidecard"><h4>${CH.indexOf(ch)} · ${ch.q}</h4>`+ch.secs.map(id=>{const p=secOf(id);return `<a href="${pageLink(p)}" data-sec="${id}" class="${id===sid?'on':''}"><span class="sdot ${p.st?ST[p.st][1]:''}"></span>${p.t}</a>`}).join('')+'</div>':'';
+  $('side').innerHTML=ch?`<div class="sidecard"><h4>${CH.indexOf(ch)} · ${ch.q}</h4>`+secsOf(ch,v).map(id=>{const p=secOf(id);return gh(p)+`<a href="${pageLink(p)}" data-sec="${id}" class="${id===sid?'on':''}"><span class="sdot ${p.st?ST[p.st][1]:''}"></span>${p.t}</a>`}).join('')+'</div>':'';
 }
 const banner=(t,s,st,k)=>`<div class="banner">${k?`<div class="kick">${k}</div>`:''}<h1>${t}</h1><p>${s||''}</p>${st?tag(st):''}</div>`;
 function homeHTML(){
-  return banner('Guía de Skeleton views','Cómo cargamos, fallamos y reintentamos en la Super App, contado en seis capítulos.')+
+  return banner('Guía de Skeleton views',`Cómo cargamos, fallamos y reintentamos en la Super App, contado en ${['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'][CH.length]} capítulos.`)+
   `<div class="pnl"><div class="grid">${CH.map((x,i)=>`<a class="card" href="#/${x.id}">${thumb(CHK[x.id])}<span class="tag neutral">${i} · ${x.n}</span><h3 style="margin-top:10px">${x.q}</h3><p>${x.d}</p>${statusBar(x.secs.map(secOf))}</a>`).join('')}</div></div>`;
 }
-function chapterHTML(x){
-  const i=CH.indexOf(x),ps=x.secs.map(secOf),nx=CH[i+1];
-  return banner(x.q,x.d,null,`Capítulo ${i} · ${x.n}`)+
-  `<div class="pnl"><div class="grid">${ps.map(p=>`<a class="card" href="${pageLink(p)}">${thumb(p.id)}<h3>${p.t}</h3><p>${p.s||''}</p><div class="cf">${tag(p.st)}</div></a>`).join('')}</div></div>`+
-  ps.map(p=>`<section class="sec" id="s-${p.id}" data-id="${p.id}">${pageHTML(p)}</section>`).join('')+
+const vchips=(x,v)=>`<nav class="vchips" aria-label="Verticales de producto">${x.verts.map(z=>`<a class="vchip${z.id===v?' on':''}" href="#/${x.id}/${z.id}"${z.id===v?' aria-current="page"':''}>${z.n}</a>`).join('')}</nav>`;
+function chapterHTML(x,v){
+  const i=CH.indexOf(x),ps=secsOf(x,v).map(secOf),nx=CH[i+1];
+  const nm=s=>s.toLowerCase().replace(/[¿?]/g,'').trim();
+  return banner(x.q,x.d,null,nm(x.q)===nm(x.n)?`Capítulo ${i}`:`Capítulo ${i} · ${x.n}`)+(x.verts?vchips(x,v):'')+
+  (x.nocards?'':ps.some(p=>p.g)?`<div class="pnl"><div class="gwrap">${(()=>{const out=[];ps.forEach(p=>{const g=p.g||'';let c=out[out.length-1];if(!c||c.g!==g){c={g,items:[]};out.push(c);}c.items.push(p);});return out.map(o=>`<div class="grp">${o.g?`<h3 class="gh">${o.g}</h3>`:''}<div class="grow">${o.items.map(p=>`<a class="card cm" href="${pageLink(p)}">${thumb(p.id)}<h3>${p.t}</h3><div class="cf">${tag(p.st)}</div></a>`).join('')}</div></div>`).join('');})()}</div></div>`:`<div class="pnl"><div class="grid">${(lg=>ps.map(p=>{const gh=p.g&&p.g!==lg?(lg=p.g,`<h3 class="gh">${p.g}</h3>`):'';return gh+`<a class="card" href="${pageLink(p)}">${thumb(p.id)}<h3>${p.t}</h3><p>${p.s||''}</p><div class="cf">${tag(p.st)}</div></a>`}).join(''))('')}</div></div>`)+
+  (ps.length?ps.map(p=>`<section class="sec" id="s-${p.id}" data-id="${p.id}">${pageHTML(p)}</section>`).join(''):`<div class="pnl"><div class="stub">Diseños pendientes</div></div>`)+
   `<a class="cta" href="${nx?'#/'+nx.id:'#/'}">${nx?'Siguiente: '+nx.q+' →':'Volver al inicio →'}</a>`;
 }
 const CASES2=[
  {id:'mov',label:'Movimientos',type:'Error por módulo',st:'A',m:'mov',
   pins:[['[data-m=mov]',1,'Solo falla este módulo'],['[data-m=prod]',2,'El resto sigue disponible'],['[data-retry]',3,'Reintenta solo este módulo']],
-  specs:[['220 px','Altura del módulo','El aviso ocupa lo mismo que el módulo cargado, así lo que está debajo no se mueve.'],['Solo el módulo','Alcance del reintento','Tocar el ícono recarga únicamente el servicio que falló; el resto de la pantalla sigue usable.'],['3 s*','Error por tiempo','Tiempo provisional sin respuesta para pasar a error; se ajusta con datos reales de cada servicio.'],['Inmediato','Error directo','Si el servicio responde con error, el aviso aparece sin esperar el tiempo anterior.']],
-  dec:[['A','Componente estándar de error y recarga por módulo'],['A','Diseño: ícono de actualización y mensaje, sin «Ver más»'],['D','Reintento automático y máximo de reintentos'],['D','Toast o pantalla completa según el caso'],['D','Actualizar el Figma del error por módulo a la altura del módulo (220 px)']],fig:'6972-26662',rel:['tiempos']},
+  specs:[['220 px','Altura del módulo','El aviso ocupa lo mismo que el módulo cargado, así lo que está debajo no se mueve.'],['Solo el módulo','Alcance del reintento','Tocar el ícono recarga únicamente el servicio que falló; el resto de la pantalla sigue usable.'],['7 s*','Error por tiempo','Tiempo provisional sin respuesta para pasar a error; se ajusta con datos reales de cada servicio.'],['Inmediato','Error directo','Si el servicio responde con error, el aviso aparece sin esperar el tiempo anterior.']],
+  dec:[['A','Componente estándar de error y recarga por módulo'],['A','Diseño: ícono de actualización y mensaje, sin «Ver más»'],['D','Reintento automático y máximo de reintentos'],['D','Actualizar el Figma del error por módulo a la altura del módulo (220 px)']],fig:'6972-26662',rel:['tiempos']},
  {id:'prod',label:'Más opciones',type:'Error por módulo',st:'P',m:'prod',
   pins:[['[data-m=prod]',1,'Solo falla este módulo'],['[data-m=mov]',2,'El resto sigue disponible'],['[data-retry]',3,'Reintenta solo este módulo']],
-  specs:[['256 px','Altura del módulo','El aviso ocupa lo mismo que la lista cargada, bajo el título «Más opciones para ti».'],['Solo el módulo','Alcance del reintento','Tocar el ícono recarga únicamente este módulo; lo demás sigue usable.'],['3 s*','Error por tiempo','Tiempo provisional, igual que en los demás módulos; por validar con datos reales.'],['Por confirmar','Diseño','Se aplica el patrón de Movimientos; falta confirmarlo para este módulo.']],
+  specs:[['256 px','Altura del módulo','El aviso ocupa lo mismo que la lista cargada, bajo el título «Más opciones para ti».'],['Solo el módulo','Alcance del reintento','Tocar el ícono recarga únicamente este módulo; lo demás sigue usable.'],['7 s*','Error por tiempo','Tiempo provisional, igual que en los demás módulos; por validar con datos reales.'],['Por confirmar','Diseño','Se aplica el patrón de Movimientos; falta confirmarlo para este módulo.']],
   dec:[['P','Mismo patrón que Movimientos'],['D','Reintento automático y máximo de reintentos']],fig:'6972-26662',rel:['tiempos']},
  {id:'breb',label:'Bre-B',type:'Error por módulo',st:'D',m:'breb',
   pins:[['[data-m=breb]',1,'Solo falla Bre-B'],['[data-m=acts]',2,'Los accesos rápidos siguen usables'],['[data-retry]',3,'Reintenta solo Bre-B']],
-  specs:[['140 px','Altura de la tarjeta','El aviso va dentro de la tarjeta de Bre-B, que conserva su altura.'],['Solo Bre-B','Alcance del reintento','Tocar el ícono recarga únicamente el servicio de Bre-B.'],['3 s*','Error por tiempo','Tiempo provisional; por validar con datos reales.'],['Por recibir','Diseño','Falta la pantalla de error específica de Bre-B.']],
+  specs:[['140 px','Altura de la tarjeta','El aviso va dentro de la tarjeta de Bre-B, que conserva su altura.'],['Solo Bre-B','Alcance del reintento','Tocar el ícono recarga únicamente el servicio de Bre-B.'],['7 s*','Error por tiempo','Tiempo provisional; por validar con datos reales.'],['Por recibir','Diseño','Falta la pantalla de error específica de Bre-B.']],
   dec:[['D','Diseño del error de Bre-B (pendiente de recibir)']],fig:null,rel:['tiempos']},
  {id:'crit',label:'Información del depósito',type:'Error crítico · pantalla completa',st:'P',crit:true,
   pins:[['.cbtn',1,'Reintentar recarga toda la pantalla'],['.cmsg',2,'Mensaje de error de dos líneas'],['.nav',3,'La navegación sigue visible']],
-  specs:[['Pantalla completa','Alcance del error','Reemplaza la pantalla cuando falla un servicio sin el que no se puede armar el contenido.'],['Toda la pantalla','Qué recarga el reintento','Al tocar el ícono gira, y si responde vuelve el skeleton de toda la pantalla y luego el contenido.'],['2 líneas','Mensaje','Texto centrado de dos líneas; el del ejemplo es provisional y está por cerrar.'],['Navegación','Barra inferior','La barra de navegación sigue visible mientras el error está en pantalla.'],['Información del depósito','Servicio de ejemplo','Es el caso típico: sin ella no hay saldo ni accesos rápidos.']],
+  specs:[['Pantalla completa','Alcance del error','Reemplaza la pantalla cuando falla un servicio sin el que no se puede armar el contenido.'],['Toda la pantalla','¿Qué recarga el reintento?','Al tocar el ícono gira, y si responde vuelve el skeleton de toda la pantalla y luego el contenido.'],['2 líneas','Mensaje','Texto centrado de dos líneas; el del ejemplo es provisional y está por cerrar.'],['Navegación','Barra inferior','La barra de navegación sigue visible mientras el error está en pantalla.'],['Información del depósito','Servicio de ejemplo','Es el caso típico: sin ella no hay saldo ni accesos rápidos.']],
   dec:[['A','Error general si falla el servicio de depósitos'],['P','Aplica también si falla la información del depósito'],['P','El reintento recarga toda la pantalla'],['D','Texto del mensaje']],fig:'6972-27514',rel:['sin-conexion','tiempos']}];
 function casesHTML(p){
   return phead(p)+`<div class="seg casesel" role="group" aria-label="Caso de error">${CASES2.map((c,i)=>`<button type="button" data-ci="${i}" aria-pressed="false">${c.label}</button>`).join('')}</div><div class="chips cmeta" style="margin:0 0 4px"></div><div class="ptabs" role="tablist">${['Uso','Especificaciones','Estado y recursos'].map((t,i)=>`<button role="tab" aria-selected="${i===0}" data-tab="${i}">${t}</button>`).join('')}</div><div class="pnl tabBody"></div>`;
@@ -712,16 +908,14 @@ function mountCases(sec){
   function unpin(){const x=sec.querySelector('.mainpv .scr');if(x)x.querySelectorAll('.pinbox').forEach(b=>b.remove());}
   function repin(){clearTimeout(repinT);repinT=setTimeout(()=>{if(!sec.isConnected)return;unpin();addPins(sec,{pins:C().pins});},600);}
   function setMod(m,st){S[m]=st;const h=host(),el=h&&h.querySelector(`[data-m="${m}"]`);if(!el)return;el.dataset.state=st;el.setAttribute('aria-busy',st==='skeleton'?'true':'false');el.innerHTML=modInner(m,st);el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');inspect();repin();}
-  function snack(msg){const n=q('.snack');if(!n)return;n.textContent=msg;n.classList.add('on');clearTimeout(snack.t);snack.t=setTimeout(()=>n.classList.remove('on'),3400);}
   function schedule(m,mode){
     const spec=MO[m],k=cfg.speed;
     const failing=!!spec.canFail&&(mode==='cold'?!!cfg.fail[m]:(!!cfg.fail[m]&&cfg.retryFails));
-    const wait=failing&&cfg.kind==='timeout'?10000:(mode==='cold'?spec.lat:mode==='refresh'?900:1400)*k;
+    const wait=failing&&cfg.kind==='timeout'?7000:(mode==='cold'?spec.lat:mode==='refresh'?900:1400)*k;
     clearTimeout(timers[m]);
     timers[m]=setTimeout(()=>{
       if(failing){
-        if(S[m]==='loaded'){snack(`No pudimos actualizar ${ERR[m].n}`);log(`${spec.label}: no se pudo actualizar; se conservan los datos anteriores y aparece un aviso`,true,`No pudimos actualizar ${ERR[m].n}`);}
-        else{setMod(m,'error');log(`${spec.label}: ${cfg.kind==='timeout'?'sin respuesta tras 10 s':'error del servicio'}. El módulo muestra el aviso de error`,true,`No pudimos cargar ${ERR[m].n}`);}
+        setMod(m,'error');log(`${spec.label}: ${cfg.kind==='timeout'?'sin respuesta tras 7 s':'error del servicio'}. El módulo muestra el aviso de error`,true,`No pudimos cargar ${ERR[m].n}`);
       }else{
         if(S[m]!=='loaded'){setMod(m,'loaded');log(`${spec.label}: listo`,false,mode!=='cold'?`${spec.label} cargado`:'');}
         else log(`${spec.label}: actualizado sin volver a skeleton`);
@@ -729,7 +923,7 @@ function mountCases(sec){
     },wait);
   }
   function ensureHome(){const h=host();if(!h.querySelector('.scr:not(.crit)')){h.innerHTML=screenHTML(allS('skeleton'),{nav:false,pb:150});names.forEach(m=>S[m]='skeleton');}q('.simNav').innerHTML=navHTML();q('.simNav').style.display='';}
-  function showCrit(){host().innerHTML=critHTML('error');q('.simNav').style.display='none';q('.scroller').scrollTop=0;log(`Información del depósito: ${cfg.kind==='timeout'?'sin respuesta tras 10 s':'error del servicio'}. Se muestra el error de pantalla completa`,true,'Hubo un problema al cargar tu información');repin();}
+  function showCrit(){host().innerHTML=critHTML('error');q('.simNav').style.display='none';q('.scroller').scrollTop=0;log(`Información del depósito: ${cfg.kind==='timeout'?'sin respuesta tras 7 s':'error del servicio'}. Se muestra el error de pantalla completa`,true,'Hubo un problema al cargar tu información');repin();}
   function coldStart(){
     clearAll();refreshing=false;sT=0;sV=0;rfSet(0);unpin();
     t0=performance.now();const ul=q('.log');if(ul)ul.innerHTML='';
@@ -778,9 +972,9 @@ function mountCases(sec){
   window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&sec.isConnected)gMove(e.clientY);});
   window.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&sec.isConnected)gEnd();});
   function use(c){
-    q('.tabBody').innerHTML=`<div class="use"><div class="phone"><div class="scroller mainpv"><div class="simHost"></div></div><div class="simNav"></div><div class="snack" role="status"></div></div><div class="legend"><h3>Anatomía</h3><p class="foot" style="margin:-6px 0 12px">Toca un elemento para verlo en el prototipo.</p><ol>${c.pins.map(([,n,l])=>`<li data-n="${n}" tabindex="0"><span class="pn">${n}</span>${l}</li>`).join('')}</ol>
+    q('.tabBody').innerHTML=`<div class="use"><div class="phone"><div class="scroller mainpv"><div class="simHost"></div></div><div class="simNav"></div></div><div class="legend"><h3>Anatomía</h3><p class="foot" style="margin:-6px 0 12px">Toca un elemento para verlo en el prototipo.</p><ol>${c.pins.map(([,n,l])=>`<li data-n="${n}" tabindex="0"><span class="pn">${n}</span>${l}</li>`).join('')}</ol>
       <div class="ctl"><div><h4>Acciones</h4><div class="chips" style="margin-top:0"><button class="lnk bCold" type="button">Recargar home</button><button class="lnk bPull" type="button">Pull-to-refresh</button></div></div>
-      <div><h4>Tipo de falla</h4><label class="opt"><input type="radio" name="ckind" value="server"><span>Error del servicio</span></label><label class="opt"><input type="radio" name="ckind" value="timeout"><span>Sin respuesta (10 s)</span></label></div>
+      <div><h4>Tipo de falla</h4><label class="opt"><input type="radio" name="ckind" value="server"><span>Error del servicio</span></label><label class="opt"><input type="radio" name="ckind" value="timeout"><span>Sin respuesta (7 s)</span></label></div>
       <div><h4>Reintento y velocidad</h4><label class="opt"><input type="checkbox" class="pfail"><span>El reintento también falla</span></label><div class="row"><label class="opt"><input type="radio" name="cspeed" value="1"><span>Normal</span></label><label class="opt"><input type="radio" name="cspeed" value="2"><span>Lenta ×2</span></label><label class="opt"><input type="radio" name="cspeed" value="0.5"><span>Rápida</span></label></div><p class="hint">Los cambios se aplican en la siguiente carga.</p></div>
       <details class="dtl"><summary>Estado y registro</summary><ul class="insp"></ul><ol class="log" aria-label="Registro de eventos"></ol></details></div></div></div>`;
     sc=q('.scroller');
@@ -840,57 +1034,132 @@ function mountPlay(sec){
   });
   draw();
 }
-function phead(p){return `<div class="sech"><h2>${p.t}</h2>${tag(p.st)}</div><p class="ssum">${p.s||''}</p>`;}
+function phead(p){return p.nohead?'':`<div class="sech"><h2>${p.t}</h2>${tag(p.st)}</div><p class="ssum">${p.s||''}</p>`;}
 function pageHTML(p){
   if(p.k==='home') return homeHTML();
   if(p.k==='phone') return phead(p)+(p.warn?`<div class="note"><b>!</b> ${p.warn}</div>`:'')+`<div class="ptabs" role="tablist">${['Uso','Especificaciones','Estado y recursos'].map((t,i)=>`<button role="tab" aria-selected="${i===0}" data-tab="${i}">${t}</button>`).join('')}</div><div class="pnl tabBody"></div>`;
   if(p.k==='prog') return phead(p)+`<div class="pnl"><div class="use"><div class="phone"><div class="scroller mainpv"><div class="simHost"></div></div><div class="simNav"></div></div><div class="legend" style="min-width:340px"><h3>Orden de carga</h3><p class="foot" style="margin:-6px 0 12px">Ejemplo con el home de Banking. Los tiempos son ilustrativos.</p><div class="chips" style="margin:0 0 14px"><button class="lnk bPlay" type="button">Reproducir</button><span class="tag neutral playlab">Listo</span></div><label class="opt"><input type="checkbox" class="psaved"><span>ID del depósito guardado (omite la etapa 1)</span></label><div class="row"><label class="opt"><input type="radio" name="pspeed" value="1" checked><span>Normal</span></label><label class="opt"><input type="radio" name="pspeed" value="2"><span>Lenta ×2</span></label></div><div class="gantt"></div></div></div><div class="stages" style="margin-top:24px"></div><div class="chips"><span class="tag neutral">Cada etapa depende de la anterior</span><span class="tag neutral">En paralelo, el que responde primero se muestra primero</span><span class="tag neutral">Cada módulo conserva su altura</span><span class="tag bad">Prioridad entre saldo y movimientos: por definir</span></div><div class="foot">Fuente: sesión con desarrollo del 20 de octubre. Los tiempos son ilustrativos y las dependencias deben validarse con desarrollo. El aviso del carrusel se muestra con la información del depósito; su servicio está por confirmar.</div></div>`;
-  if(p.k==='chk') return chkHTML(p);
   if(p.k==='cases') return casesHTML(p);
+  if(p.k==='why'){
+    const L=(a,im,c='')=>`<ul class="wl ${c}">${a.map((t,i)=>`<li><div class="wi">${one(im[i])}</div><span>${t}</span></li>`).join('')}</ul>`;
+    const G=[['Pantalla','la vista completa (por ejemplo, el home).'],['Módulo','sección que carga y falla por separado (por ejemplo, Movimientos).'],['Componente','elemento dentro de un módulo (botón, fila, ícono).']];
+    const R=[['ok','Obligatorio','se debe cumplir.'],['info','Recomendado','se recomienda; si se ajusta, se documenta.'],['bad','Por definir','decisión pendiente.']];
+    const ph=(x,b)=>`<g transform="translate(${x},6)"><rect x="1" y="1" width="82" height="126" rx="12" fill="#fff" stroke="#C9CEE6" stroke-width="2"/>${b}</g>`;
+    const one=b=>`<svg viewBox="0 0 86 140" aria-hidden="true">${ph(0,b)}</svg>`;
+    const bar=(y,w,f)=>`<rect x="12" y="${y}" width="${w}" height="${f?f:8}" rx="4" fill="#B9BFDC"/>`;
+    const IP=[
+      `<circle cx="42" cy="64" r="12" fill="none" stroke="#E3E6F3" stroke-width="4"/><path d="M42 52a12 12 0 0 1 12 12" fill="none" stroke="#FF2947" stroke-width="4" stroke-linecap="round"/>`,
+      `${bar(14,40)}<rect x="12" y="30" width="60" height="30" rx="8" fill="#B9C2EA"/><rect x="12" y="68" width="60" height="22" rx="11" fill="none" stroke="#FF2947" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="12" y="94" width="60" height="22" rx="11" fill="#FF2947"/>`,
+      `<rect x="12" y="14" width="60" height="24" rx="8" fill="#E3E6F3"/><rect x="12" y="46" width="60" height="24" rx="8" fill="#E3E6F3"/><rect x="12" y="78" width="60" height="24" rx="8" fill="#E3E6F3"/><circle cx="42" cy="64" r="14" fill="#EE424E"/><text x="42" y="71" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="20" font-weight="700" fill="#fff">!</text>`];
+    const GL=[
+      `<rect x="1" y="1" width="82" height="126" rx="12" fill="none" stroke="#121E6C" stroke-width="3"/><rect x="12" y="14" width="60" height="12" rx="6" fill="#B9BFDC"/><rect x="12" y="34" width="60" height="26" rx="8" fill="#E3E6F3"/><rect x="12" y="66" width="60" height="26" rx="8" fill="#E3E6F3"/><rect x="12" y="98" width="60" height="22" rx="8" fill="#E3E6F3"/>`,
+      `<rect x="12" y="14" width="60" height="12" rx="6" fill="#B9BFDC"/><rect x="12" y="34" width="60" height="22" rx="8" fill="#E3E6F3"/><rect x="7" y="62" width="70" height="38" rx="10" fill="#EEF0FA" stroke="#121E6C" stroke-width="2" stroke-dasharray="5 3"/><rect x="14" y="70" width="56" height="8" rx="4" fill="#B9C2EA"/><rect x="14" y="84" width="56" height="8" rx="4" fill="#B9C2EA"/><rect x="12" y="106" width="60" height="16" rx="8" fill="#E3E6F3"/>`,
+      `<rect x="12" y="14" width="60" height="12" rx="6" fill="#B9BFDC"/><rect x="7" y="34" width="70" height="58" rx="10" fill="#EEF0FA" stroke="#9AA3D1" stroke-width="1.5" stroke-dasharray="5 3"/><rect x="14" y="42" width="56" height="10" rx="5" fill="#B9C2EA"/><rect x="14" y="58" width="56" height="10" rx="5" fill="#FF2947"/><rect x="14" y="74" width="56" height="10" rx="5" fill="#B9C2EA"/><rect x="12" y="100" width="60" height="20" rx="8" fill="#E3E6F3"/>`];
+    const GP=[
+      [14,56,98].map(y=>`<rect x="12" y="${y}" width="34" height="6" rx="3" fill="#121E6C" opacity=".6"/><rect x="12" y="${y+12}" width="60" height="22" rx="8" fill="#E3E6F3"/>`).join(''),
+      `${bar(14,40)}<rect x="12" y="30" width="60" height="30" rx="8" fill="#B9C2EA"/><line x1="4" x2="80" y1="68" y2="68" stroke="#121E6C" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="12" y="68" width="60" height="22" rx="11" fill="#FFF2F4" stroke="#FF2947" stroke-width="1.5"/><circle cx="42" cy="108" r="10" fill="#1B8959"/><path d="M37 108l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+      `<rect x="12" y="14" width="60" height="28" rx="8" fill="#B9C2EA"/><rect x="12" y="50" width="60" height="38" rx="8" fill="#FFF2F4" stroke="#FF2947" stroke-width="1.5"/><path d="M48 66a7 7 0 1 0 1.5 5" fill="none" stroke="#FF2947" stroke-width="2.5" stroke-linecap="round"/><path d="M49 60v6h-6" fill="none" stroke="#FF2947" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="96" width="60" height="20" rx="8" fill="#B9C2EA"/>`];
+    return phead(p)+`<div class="pnl"><div class="wg">
+      <div class="wc"><h3>El problema</h3><p>Hoy una pantalla puede cargar con:</p>${L(['Pantalla en blanco o spinner, sin saber si la app respondió.','Contenido que salta y mueve el botón que ibas a tocar.','Un servicio lento o caído que bloquea todo.'],IP)}</div>
+      <div class="wc"><h3>¿Qué ganamos?</h3>${L(['<b>La espera se siente más corta:</b> se ve la estructura de inmediato.','<b>Menos toques equivocados:</b> nada se mueve mientras tocas.','<b>La app sigue usable:</b> si un módulo falla, el resto funciona.'],GP)}</div>
+      <div class="wc"><h3>Glosario</h3>${L(G.map(([t,d])=>`<b>${t}:</b> ${d}`),GL)}</div>
+      <div class="wc"><h3>¿Cómo leer la guía?</h3><div class="wr">${R.map(([c,t,d])=>`<div><span class="tag ${c}">${t}</span><p>${d[0].toUpperCase()+d.slice(1)}</p></div>`).join('')}</div></div>
+    </div></div>`;
+  }
+  if(p.k==='manual'){
+    const lk=(id,t)=>{const q=secOf(id);return q?`<a href="${pageLink(q)}">${t}</a>`:t;};
+    const IC=['<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/>','<rect x="3" y="12" width="8" height="8" rx="2"/><rect x="13" y="12" width="8" height="8" rx="2"/><rect x="8" y="4" width="8" height="8" rx="2"/>','<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'];
+    const F=[['Servicio que lo alimenta',' y de qué depende.'],['Etapa en la que carga',' (1, 2...) y si va en paralelo.'],['Si es crítico',' (sin él no hay pantalla) o no.'],['Cuántos elementos trae',' normalmente (para dimensionar el skeleton).']];
+    const R=[['A','Cada módulo tiene su propio estado: cargando, listo, error y vacío.'],
+      ['A',`Usar el componente estándar de skeleton y el de error con reintento. ${lk('error-mostrar','Ver ¿Qué error mostrar?')}`],
+      ['A','Cargar primero lo que otros servicios necesitan; lo independiente, en paralelo.'],
+      ['A','No usar spinners sueltos ni loaders a pantalla completa.'],
+      ['P','Reservar el espacio del skeleton según el caso más común, para evitar saltos.']];
+    const V=['Cada módulo tiene skeleton y error con reintento.','Si un módulo falla, el resto sigue funcionando.','Probado sin conexión, con red lenta y con timeout.','Probado con un usuario sin datos y con módulos condicionales.'];
+    const D=[
+      `<p>Llena la ficha de la pantalla. Por cada módulo necesitas:</p><div class="ficha">${F.map(([t,d],i)=>`<div class="fcard"><span class="pn">${i+1}</span><div><b>${t}</b>${d}</div></div>`).join('')}</div>`,
+      `<div class="mnrs">${R.map(([k,t])=>`<div class="mnr">${tag(k)}<span>${t}</span></div>`).join('')}</div>`,
+      `<div class="mnp"><span class="tag neutral ckcount">0 completados</span><div class="pbar"><i class="pfill"></i></div></div><div class="mnv">${V.map(t=>`<label class="ck"><input type="checkbox"><div><b>${t}</b></div></label>`).join('')}</div>`];
+    const N=['Antes de construir','Al construir','Al terminar'];
+    return phead(p)+`<div class="pnl"><ol class="tlv">${N.map((n,i)=>`<li class="tls"><div class="tll"><span class="tli"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[i]}</svg></span><div><small>Etapa ${i+1}</small><b>${n}</b></div></div><div class="tlm" aria-hidden="true"><i class="tld"></i></div><div class="tlr">${D[i]}</div></li>`).join('')}</ol>
+      <div class="note"><b>?</b> <span><b style="color:inherit">Si algo no está cubierto,</b> pregunta en el canal del equipo y deja la decisión registrada en el ${lk('decisiones','Registro de decisiones')}.</span></div></div>`;
+  }
   if(p.k==='stub') return phead(p)+`<div class="pnl"><h2>Incluirá</h2><div class="chips" style="margin-top:0">${p.c.map(c=>`<span class="tag neutral">${c}</span>`).join('')}</div><div class="stub">Ejemplo visual por agregar</div></div>`;
   if(p.k==='prin'){const P=[
-   ['Mostrar algo de inmediato','Evita las pantallas en blanco y los indicadores de carga a pantalla completa. Al entrar a una vista, muestra de inmediato la estructura básica (skeleton y títulos) para anticiparle al usuario lo que está por cargar.','Al abrir la pantalla de inicio, los títulos de cada sección y sus respectivos skeletons aparecen al instante.'],
-   ['Cada módulo carga por separado','La carga es independiente. Si un servicio se demora o falla, no debe bloquear el resto de la pantalla. Permite que el usuario siga interactuando con las secciones que ya respondieron.','Si la lista de "Movimientos" tarda en responder, "Bre-B" y "Más opciones" siguen visibles y funcionales.'],
-   ['Skeleton en todos los elementos','Elimina los spinners de carga sueltos. Todo componente que dependa de datos debe usar un skeleton para mantener la uniformidad visual y reservar su espacio. Si la carga falla, el skeleton cambia a su estado de error.','Un módulo nunca se queda cargando de forma infinita; si el servicio falla, pasa a mostrar un botón de reintento.'],
-   ['Usar lo que ya está listo','No obligues al usuario a esperar que toda la pantalla termine de cargar. Habilita de inmediato las funciones que no dependen de datos en tiempo real o que ya están listas.','Los botones de "Transferir" o "Escanear QR" se pueden tocar aunque la lista de "Movimientos" siga cargando.'],
-   ['Sin saltos de layout','El skeleton debe tener las mismas dimensiones exactas que el contenido final para evitar que los botones o textos salten de lugar al cargar. La única excepción son los módulos condicionales (que solo ven algunos usuarios), los cuales usan transiciones suaves','Cuando "Movimientos" pasa de skeleton a contenido, el bloque inferior de "Más opciones" no se desplaza ni cambia de posición.'],
-   ['Títulos desde el inicio','Para dar contexto sobre lo que está sucediendo, los títulos de las secciones deben estar visibles desde el primer instante, acompañando al skeleton. Elementos sin título (como un gran número de saldo) quedan exentos.','Los encabezados "Movimientos" y "Más opciones" se leen claramente desde el segundo cero de la carga.'],
-   ['Probar con usuarios','Los tiempos de espera, los umbrales y los diseños de error son solo hipótesis hasta que se miden. Es obligatorio validarlos probando con personas y analizando el rendimiento real de los servicios.','El límite de espera de 3 segundos para mostrar un error es provisional; se debe ajustar según los resultados de estas mediciones.']];
-    return phead(p)+`<div class="pnl"><div class="grid wide">${P.map(([t,d,e],i)=>`<div class="pc"><div class="ph"><span class="pn lg">${i+1}</span><h3>${t}</h3></div><p>${d}</p><div class="ex"><b>En la práctica:</b> ${e}</div><div class="cf">${tag('A')}</div></div>`).join('')}</div></div>`;}
-  if(p.k==='time'){const C=[['Mostrar skeleton','Cuándo aparece','D'],['Carga lenta','Cuándo se considera lenta','D'],['Error por tiempo','3 s provisional','D'],['Error directo','Inmediato, sin esperar','P']];
-    return phead(p)+`<div class="pnl"><h2>Línea de tiempo de una carga</h2><div class="tl"><div class="bar"></div>
+   ['Estructura al instante',1,'Al abrir una pantalla, muestra de inmediato su estructura: los títulos de cada sección y sus skeletons. Nada en blanco y sin loaders que tapen toda la pantalla.','Con la estructura a la vista, la persona sabe que la app respondió y qué va a aparecer. La espera se siente más corta.','Pintar títulos y skeletons sin esperar a ningún servicio. Los títulos van solo en los módulos con título propio; el saldo, por ejemplo, queda fuera.','Al abrir el inicio, «Movimientos» y «Más opciones» se leen desde el primer instante, cada uno con su skeleton.'],
+   ['Cada módulo es independiente',1,'Cada módulo carga por separado. Lo que ya está listo se puede usar mientras el resto carga.','Un servicio lento no debería frenar toda la pantalla ni lo que no depende de él.','Estado de carga por módulo, sin loader global. Habilitar desde el inicio las funciones que no dependen de datos.','Si «Movimientos» tarda, «Bre-B» y «Más opciones» ya se ven, y «Transferir» se puede tocar.'],
+   ['Skeleton en todos los elementos',1,'Todo elemento que depende de datos usa un skeleton, no spinners sueltos.','Reserva el espacio y mantiene un solo lenguaje visual de carga en toda la app.','Un skeleton por componente, con la forma del contenido y la misma animación en todos. El tiempo máximo de espera sigue por definir: <a href="#/anatomia/tiempos">ver Tiempos</a>.','El skeleton de «Movimientos» tiene la misma forma que sus filas ya cargadas.'],
+   ['Fallar de forma contenida',1,'Si un módulo falla, muestra su error con reintento y el resto de la pantalla sigue funcionando.','Un fallo parcial no debe dejar a la persona sin app.','Un componente estándar de error por módulo, cuyo reintento recarga solo ese módulo. Si la pantalla no se puede armar sin ese módulo, se muestra el error crítico: <a href="#/fallar/error-mostrar">ver Qué error mostrar</a>.','Si falla «Movimientos», aparece su aviso con el ícono de actualizar; el saldo y los accesos rápidos siguen disponibles.'],
+   ['Sin saltos bruscos de layout',0,'El skeleton se parece al contenido final y cubre los casos más comunes. En los demás, el salto es aceptable si es leve y suave; nunca drástico.','Si algo se mueve de golpe justo cuando la persona va a tocar, puede tocar lo que no era.','Un skeleton estándar con la altura reservada por módulo. Si el contenido real difiere, transición suave, sin reacomodar lo de abajo de golpe. En los módulos que solo algunos ven, el skeleton cambia al tamaño del contenido solo durante la carga.','El skeleton de «Movimientos» muestra 6 filas y la persona tiene 1: el módulo se ajusta con suavidad y lo de abajo se mueve poco.']];
+    const ico=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const I={why:ico('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.2.9-1.2 1.8"/><circle cx="12" cy="17" r=".7" fill="currentColor"/>'),dev:ico('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>'),rule:ico('<path d="M5 12.5l4.5 4.5L19 7.5"/>')};
+    const ph=b=>`<svg viewBox="0 0 86 140" aria-hidden="true"><g transform="translate(0,6)"><rect x="1" y="1" width="82" height="126" rx="12" fill="#fff" stroke="#C9CEE6" stroke-width="2"/>${b}</g></svg>`;
+    const sk='#E3E6F3',fl='#B9C2EA',ac='#FF2947';
+    const PIC=[
+      [14,56,98].map(y=>`<rect x="12" y="${y}" width="34" height="6" rx="3" fill="#121E6C" opacity=".6"/><rect x="12" y="${y+12}" width="60" height="22" rx="8" fill="${sk}"/>`).join(''),
+      `<rect x="12" y="14" width="60" height="26" rx="8" fill="${fl}"/><rect x="12" y="48" width="60" height="26" rx="8" fill="${sk}"/><rect x="12" y="82" width="60" height="26" rx="8" fill="${fl}"/><rect x="12" y="112" width="60" height="9" rx="4.5" fill="${ac}"/>`,
+      [16,48,80].map(y=>`<circle cx="22" cy="${y+8}" r="7" fill="${sk}"/><rect x="34" y="${y+2}" width="38" height="6" rx="3" fill="${sk}"/><rect x="34" y="${y+12}" width="26" height="5" rx="2.5" fill="${sk}"/>`).join(''),
+      `<rect x="12" y="14" width="60" height="28" rx="8" fill="${fl}"/><rect x="12" y="50" width="60" height="38" rx="8" fill="#FFF2F4" stroke="${ac}" stroke-width="1.5"/><path d="M48 66a7 7 0 1 0 1.5 5" fill="none" stroke="${ac}" stroke-width="2.5" stroke-linecap="round"/><path d="M49 60v6h-6" fill="none" stroke="${ac}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="96" width="60" height="22" rx="8" fill="${fl}"/>`,
+      `<rect x="12" y="14" width="40" height="8" rx="4" fill="#B9BFDC"/><rect x="12" y="30" width="60" height="30" rx="8" fill="${fl}"/><line x1="4" x2="80" y1="68" y2="68" stroke="#121E6C" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="12" y="68" width="60" height="22" rx="11" fill="#FFF2F4" stroke="${ac}" stroke-width="1.5"/><circle cx="42" cy="108" r="10" fill="#1B8959"/><path d="M37 108l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`];
+    return phead(p)+`<div class="pnl"><div class="pg2">${P.map((x,n)=>`<article class="pcard"><div class="pch"><span class="pnum">${n+1}</span><h3>${x[0]}</h3><span class="tag ${x[1]?'ok':'info'}">${x[1]?'Obligatorio':'Recomendado'}</span></div><div class="prule"><span class="pl">${I.rule}La regla</span><p>${x[2]}</p></div><div class="pbody"><div class="pb"><span class="pi">${I.why}</span><div><h4>¿Por qué?</h4><p>${x[3]}</p></div></div><div class="pb"><span class="pi">${I.dev}</span><div><h4>¿Qué implica para desarrollo?</h4><p>${x[4]}</p></div></div><div class="pex"><div class="pph">${ph(PIC[n])}</div><div><h4>Ejemplo</h4><p>${x[5]}</p></div></div></div></article>`).join('')}</div></div>`;}
+  if(p.k==='errw'||p.k==='errt'||p.k==='errv'||p.k==='errm'){
+    const mini=(st,extra,cls,cap)=>`<figure><div class="gmini" aria-hidden="true"><div class="gscale">${extra||''}${cls==='full'?`<div class="scr gen gfull"><div class="errflat" role="group"><button class="cbtn" type="button" tabindex="-1">${ic('update')}</button><p class="cmsg">Lo sentimos, tuvimos un problema al cargar tu información.</p></div></div>`:gScreenHTML(st)}</div></figure>`.replace('</figure>',cap?`<figcaption class="gcap">${cap}</figcaption></figure>`:'</figure>');
+    const OK={g1:'loaded',g2:'loaded',g3:'loaded',g4:'loaded'};
+    const wErr={...OK,g3:'error'};
+    const B=(l,t)=>`<div class="pb"><div><h4>${l}</h4><p>${t}</p></div></div>`;
+    if(p.k==='errw'){
+      const F=[
+        ['Error en el módulo','A',mini(wErr),[['¿Cuándo?','Cuando la pantalla se puede usar sin ese módulo.'],['¿Qué ve?','El aviso de error ocupa el lugar del módulo, con su reintento.'],['¿Y el resto de la pantalla?','La pantalla sigue funcionando.']]],
+        ['Pantalla completa','P',mini(null,'','full'),[['¿Cuándo?','Cuando la pantalla no se puede armar sin ese módulo.'],['¿Qué ve?','El aviso reemplaza la pantalla, con un reintento que la recarga completa.'],['¿Y la navegación?','La barra de navegación sigue visible.']]]];
+      return phead(p)+`<div class="pnl"><div class="dq"><b>¿La pantalla se puede usar sin este módulo?</b><div class="dqo"><button class="dqb" type="button" data-a="mod" aria-pressed="false"><i class="tag ok">Sí</i>Error en el módulo</button><button class="dqb" type="button" data-a="full" aria-pressed="false"><i class="tag bad">No</i>Error crítico a pantalla completa</button></div><div class="foot" style="margin:10px 0 0">${tag('D')} La clasificación de cada módulo la confirman producto y tech.</div></div>
+      <div class="pg2" style="margin-top:20px">${F.map(([t,st,v,bl],i)=>`<article class="pcard" data-f="${['mod','full'][i]}"><div class="pch"><h3>${t}</h3>${tag(st)}</div><div class="pbody"><div class="fvis">${v}</div>${bl.map(([l,x])=>B(l,x)).join('')}</div></article>`).join('')}</div></div>`;
+    }
+    if(p.k==='errt'){
+      return phead(p)+`<div class="pnl"><div class="seg casesel errsel" role="group" aria-label="Tipo de error">${ETY.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${t.n}</button>`).join('')}</div><div class="use"><div class="pv mainpv">${gScreenHTML({g1:'skeleton',g2:'skeleton',g3:'skeleton',g4:'skeleton'})}</div><div class="legend errlg"><div class="eh"><h3 class="et"></h3><span class="etag"></span></div><div class="chips" style="margin:0 0 14px"><button class="lnk eplay" type="button">Reproducir</button><span class="tag neutral elab">Listo</span></div><div class="fb4 efacts"></div><p class="ehint"></p><div class="eopts"></div><div class="foot">* Cifra de ejemplo; se define con datos reales. Cuándo se dispara cada tipo: <a href="#/fallar/cuando-error">ver Cuándo ocurre cada error</a>.</div></div></div></div>`;
+    }
+    if(p.k==='errv'){
+      const V=[['Falla del servicio','El servicio responde con un error.','Inmediato','P'],['Sin respuesta','No hay respuesta pasado el tiempo de error.','7 s*','D'],['Sin conexión','El dispositivo no tiene red.','Sin red','P'],['Estado vacío','El servicio responde, pero sin datos.','Respuesta vacía','D'],['Reintento manual','La persona toca el ícono de actualizar.','Un toque','P'],['Reintento automático','Si se reintenta sin que la persona lo pida.','Por definir','D']];
+      return phead(p)+`<div class="pnl"><div class="vrows">${V.map(([t,c,v,st])=>`<div class="vr"><b>${t}</b><span>${c}</span><i class="tag neutral">${v}</i>${tag(st)}</div>`).join('')}</div><div class="foot">* Cifra de ejemplo. El detalle de los tiempos está en <a href="#/anatomia/tiempos">Tiempos y carga lenta</a>.</div></div>`;
+    }
+    const M=[['Lenguaje simple','Palabras de todos los días, sin términos del sistema.','No pudimos cargar tus movimientos.','Falló la petición al servicio de movimientos.'],['No culpar a la persona','El problema es nuestro, no de quien usa la app.','No pudimos cargar esta sección.','Ingresaste algo que no pudimos procesar.'],['Sin códigos técnicos','Nada de números de error ni siglas.','Hubo un error al cargar esta sección.','Error 503: Service Unavailable.'],['Siempre con una acción clara','La persona sabe qué hacer después.','No pudimos cargar tus movimientos. Toca el ícono para intentar de nuevo.','Ocurrió un error.']];
+    return phead(p)+`<div class="pnl"><h2>Criterios <span class="tag prop">Propuesto</span></h2><div class="pg2">${M.map(([t,d,y,n])=>`<article class="pcard"><div class="pch"><h3>${t}</h3></div><div class="pbody"><p class="mdesc">${d}</p><div class="msg ok"><span class="tag ok">Así</span><p>${y}</p></div><div class="msg bad"><span class="tag bad">Así no</span><p>${n}</p></div></div></article>`).join('')}</div><div class="foot" style="display:flex;gap:8px;align-items:center">${tag('D')}<span>El texto final del error crítico sigue por definir; el del prototipo es un ejemplo.</span></div></div>`;
+  }
+  if(p.k==='prog0') return phead(p)+`<div class="pnl"><div class="use"><div class="pv mainpv">${gScreenHTML({g1:'skeleton',g2:'loaded',g3:'skeleton',g4:'skeleton'})}</div><div class="legend"><h3>Orden de carga</h3><p class="foot" style="margin:-6px 0 12px">Ejemplo genérico con servicios abstractos; los tiempos son ilustrativos.</p><div class="chips" style="margin:0 0 14px"><button class="lnk g0play" type="button">Reproducir</button><span class="tag neutral g0lab">Listo</span></div><ol class="g0o"><li data-s="e"><span class="pn">·</span><div><b>Sin servicio</b><small>Lo que no depende de datos se ve desde el inicio.</small></div></li><li data-s="a"><span class="pn">1</span><div><b>Etapa 1 · Servicio A</b><small>Aporta un dato que los demás necesitan. Carga primero.</small></div></li><li data-s="b"><span class="pn">2</span><div><b>Etapa 2 · Servicios B y C</b><small>Cargan en paralelo, cada uno con su módulo. El que responde primero se muestra primero.</small></div></li></ol></div></div></div>`;
+  if(p.k==='time'){
+    const TL=`<div class="tl"><div class="bar"></div>
       <div class="mk" style="left:3%"><b>0,1 s</b><span>Instantáneo</span><i></i></div>
-      <div class="mk" style="left:28%"><b>1 s</b><span>Se nota la espera</span><i></i></div>
-      <div class="mk" style="left:52%"><b>3 s</b><span>Umbral provisional</span><i></i></div>
-      <div class="mk" style="left:92%"><b>10 s</b><span>Límite de atención</span><i></i></div></div>
-      <div class="note"><b>!</b> Medir los tiempos de respuesta y de carga, y ajustar estos valores con datos reales.</div></div>
-      <div class="pnl"><h2>Cuatro tiempos por definir</h2><div class="grid">${C.map(([t,s,st])=>`<div class="card"><h3>${t}</h3><p>${s}</p><div class="cf">${tag(st)}</div></div>`).join('')}</div></div>`;}
+      <div class="mk low" style="left:28%"><b>1 s</b><span>Se nota la espera</span><i></i></div>
+      <div class="mk" style="left:52%"><b>3 s*</b><span>Carga lenta</span><i></i></div>
+      <div class="mk low" style="left:75%"><b>7 s*</b><span>Error con reintento</span><i></i></div>
+      <div class="mk" style="left:92%"><b>10 s</b><span>Límite de atención</span><i></i></div></div>`;
+    const C=[['Mostrar skeleton','Cuándo aparece el skeleton.','D'],['Carga lenta','Cuándo se considera lenta (por ejemplo, 3 s*).','D'],['Error por tiempo','7 s* de ejemplo: el módulo pasa a su error con reintento.','D'],['Error directo','Inmediato, sin esperar los 7 s*.','P']];
+    return phead(p)+`<div class="pnl"><h2>Línea de tiempo de una carga</h2>${TL}</div><div class="pnl"><h2>¿Qué pasa según el tiempo?</h2><div class="grid">${C.map(([t,s,st])=>`<div class="card"><h3>${t}</h3><p>${s}</p><div class="cf">${tag(st)}</div></div>`).join('')}</div><div class="foot">* Cifras de ejemplo; se definirán con datos reales de los servicios.</div>
+      <div class="im2"><h4>¿Qué implica para desarrollo? <span class="tag prop">Propuesto</span></h4><p>Un temporizador por módulo: al vencer el tiempo de error se muestra el error estándar con reintento.</p></div></div>
+      <div class="pnl"><h2>¿Cómo se decide? <span class="tag prop">Propuesto</span></h2><div class="list"><div class="item"><span>Los tiempos se ajustan con los p50, p90 y p99 que entregue tech.</span></div><div class="item">${tag('D')}<span>Fecha para decidir</span></div></div></div>
+      <div class="note"><b>!</b> Medir los tiempos de respuesta y de carga, y ajustar estos valores con datos reales.</div>`;}
   if(p.k==='lay'){
     const mph=(h,st,g,sh)=>{const bt=34+h+14;return `<div class="mp"><i class="t"></i><i class="${st}" style="top:34px;height:${h}px"></i><i class="bt" style="top:${bt}px"></i>${g!=null?`<i class="gd" style="top:${g}px"></i>`:''}${sh?`<i class="dl" style="top:${g+4}px">+${sh} px</i>`:''}</div>`;};
     const ac=k=>`<div class="ljc"><span class="tag ${k==='yes'?'ok':'neutral'}">${k==='yes'?'El módulo aplica':'El módulo no aplica'}</span><div class="ljp"><div class="mp mpa ${k}"><i class="t"></i><i class="m"></i><i class="bt"></i><span class="lb a">Cargando</span><span class="lb b">${k==='yes'?'Cargado':'No aplica'}</span></div></div><p>${k==='yes'?'El skeleton crece hasta el tamaño del contenido y empuja suavemente lo que está debajo.':'El skeleton se contrae y lo que está debajo sube suavemente a su lugar.'}</p></div>`;
     const pair=(a,b)=>`<div class="ljp"><div><div class="ljl">Cargando</div>${a}</div><span class="arrow">→</span><div><div class="ljl">Cargado</div>${b}</div></div>`;
-    return phead(p)+`<div class="pnl"><h2>El layout no se mueve al cargar</h2><div class="ljw">
+    return phead(p)+`<div class="pnl"><h2>El layout casi no se mueve al cargar</h2><div class="ljw">
       <div class="ljc"><span class="tag ok">Así debe verse</span>${pair(mph(64,'sk',112),mph(64,'ct',112))}<p>El skeleton mide lo mismo que el contenido. El botón queda en el mismo lugar antes y después de cargar.</p></div>
-      <div class="ljc"><span class="tag bad">Así NO debe verse</span>${pair(mph(40,'sk'),mph(64,'ct',88,24))}<p>El contenido es más alto que el skeleton y empuja hacia abajo todo lo que sigue, incluso lo que la persona iba a tocar.</p></div></div><div class="note"><b>✓</b> Los prototipos de esta guía aplican la regla: en cada módulo, el skeleton, el contenido y el error miden lo mismo.</div></div>
+      <div class="ljc"><span class="tag info">Aceptable si es leve</span>${pair(mph(64,'sk',112),mph(72,'ct',112,8))}<p>El contenido difiere un poco del skeleton. El módulo se ajusta con una transición suave y lo de abajo se mueve apenas 8 px.</p></div>
+      <div class="ljc"><span class="tag bad">Así NO debe verse</span>${pair(mph(40,'sk'),mph(64,'ct',88,24))}<p>El contenido es más alto que el skeleton y empuja hacia abajo todo lo que sigue, incluso lo que la persona iba a tocar.</p></div></div><div class="sp2" style="margin-top:18px">${tag('P')}</div><div class="im2"><h4>¿Qué implica para desarrollo? <span class="tag prop">Propuesto</span></h4><p>Altura reservada por módulo para el caso más común; si el contenido real difiere, transición suave sin reacomodar lo de abajo de golpe.</p></div><div class="note"><b>✓</b> Los prototipos de esta guía aplican la regla: en cada módulo, el skeleton, el contenido y el error miden lo mismo. Cuando el contenido real varía, el cambio es mínimo y suave.</div></div>
     <div class="pnl"><h2>Módulos que solo algunos ven</h2><div class="sech" style="margin:-4px 0 12px">${tag('A')}</div><p class="ssum" style="margin-top:0">Son los que no todas las personas tienen, como el aviso del carrusel o una tarjeta de crédito. Su skeleton se transforma al tamaño real del contenido, y si el módulo no aplica, se contrae.</p><div class="ljw" style="margin-top:18px">${ac('yes')}${ac('no')}</div><div class="chips"><span class="tag neutral">Solo durante la carga</span><span class="tag neutral">~300 ms*</span><span class="tag neutral">Desplaza suavemente lo de abajo</span><span class="tag neutral">Sin cambios una vez cargado</span></div><div class="foot">* Valor del prototipo, por validar.</div></div>`;}
   if(p.k==='anim'){
-    const sw=c=>`<i class="sw" style="background:${c}"></i>`;
-    const V=[
-     ['Barrido','d-sweep',[['Duración del ciclo','1,5 s'],['Dirección','De izquierda a derecha, en horizontal'],['Colores',`${sw('#F3F4FB')}Gris base <code>#F3F4FB</code><br>${sw('#FBFBFE')}Gris de brillo <code>#FBFBFE</code>`],['Easing','Lineal (linear), sin pausa entre ciclos']]],
-     ['Pulso','d-pulse',[['Duración del ciclo','1,4 s'],['Dirección','No aplica: la opacidad baja y sube (100 % → 55 % → 100 %)'],['Colores',`${sw('#F3F4FB')}Gris base <code>#F3F4FB</code><br>Sin gris de brillo: cambia la opacidad`],['Easing','Suave al inicio y al final (ease-in-out)']]]];
-    return phead(p)+`<div class="pnl"><h2>Dos versiones existentes</h2><div class="demo">${V.map(([t,c,rows])=>`<div class="dm wide"><h3>${t}</h3><div class="dbar ${c}" style="width:60%"></div><div class="dbar ${c}"></div><div class="dbar ${c}" style="width:80%"></div><div class="anr">${rows.map(([k,v])=>`<div class="ar"><span>${k}</span><div>${v}</div></div>`).join('')}</div><div class="cf">${tag('D')}</div></div>`).join('')}</div><div class="chips"><span class="tag neutral">Con «Reducir movimiento»: gris base estático</span></div><div class="foot">Valores del prototipo, por validar. La animación que se elija aplica a toda la app.</div></div>`;}
+    const R=[['Duración del ciclo','1,4 s, sin pausas entre ciclos'],['Opacidad','100 % → 30 % → 100 %'],['Cascada','Cada módulo arranca 0,2 s después del anterior, de arriba hacia abajo'],['Color','<i class="sw" style="background:#E8EBF4"></i>Gris base <code>#E8EBF4</code>']];
+    return phead(p)+`<div class="pnl"><div class="use"><div class="pv mainpv" style="height:852px">${gScreenHTML(gS('skeleton'))}</div><div class="legend"><h3>Pulso</h3><p class="foot" style="margin:-6px 0 0">Se repite sin parar mientras el módulo carga.</p><div class="anr">${R.map(([k,v])=>`<div class="ar"><span>${k}</span><div>${v}</div></div>`).join('')}</div><div class="chips"><span class="tag neutral">Con «Reducir movimiento»: gris base estático</span></div><div class="foot">La misma animación aplica a todos los skeletons de la app.</div></div></div></div>`;}
   if(p.k==='btn') return phead(p)+`<div class="pnl"><h2>Botón con loader</h2><div class="demo"><div class="dm"><h3>Toca el botón</h3><button class="bbtn bdemo" type="button">Pagar</button><div class="chips"><span class="tag neutral">Se bloquea al cargar</span></div></div><div class="dm"><h3>Scroll infinito</h3><div class="dbar"></div><div class="dbar"></div><div class="dbar" style="width:70%"></div><div style="text-align:center" class="dots"><i style="background:#6C759F"></i><i style="background:#6C759F"></i><i style="background:#6C759F"></i></div><div class="chips"><span class="tag neutral">Loader pequeño al final</span></div></div></div></div>`;
-  if(p.k==='play') return phead(p)+`<div class="pnl"><div class="use"><div class="pv ppv" style="height:852px"></div><div class="legend"><h3>Qué falla</h3><div class="seg pcases">${CASES.map(c=>`<button type="button" data-k="${c[0]}" aria-pressed="false">${c[1]}</button>`).join('')}</div><div class="chips pmeta" style="margin:0 0 18px"></div><label class="opt"><input type="checkbox" class="pfail"><span>El reintento también falla</span></label><div class="chips"><button class="lnk preset" type="button">Reiniciar</button></div><div class="note"><b>!</b> Toca «Reintentar» dentro del teléfono.</div></div></div></div>`;
-  if(p.k==='order') return phead(p)+`<div class="ptabs" role="tablist">${FLOWS.map((f,i)=>`<button role="tab" aria-selected="${i===0}" data-tab="${i}">${f[0]}</button>`).join('')}</div><div class="pnl tabBody"></div><div class="foot">Fuente: reunión del 20 de octubre con desarrollo. Los datos marcados como propuestos o por definir deben validarse.</div>`;
+  if(p.k==='play') return phead(p)+`<div class="pnl"><div class="use"><div class="pv ppv" style="height:852px"></div><div class="legend"><h3>¿Qué falla?</h3><div class="seg pcases">${CASES.map(c=>`<button type="button" data-k="${c[0]}" aria-pressed="false">${c[1]}</button>`).join('')}</div><div class="chips pmeta" style="margin:0 0 18px"></div><label class="opt"><input type="checkbox" class="pfail"><span>El reintento también falla</span></label><div class="chips"><button class="lnk preset" type="button">Reiniciar</button></div><div class="note"><b>!</b> Toca «Reintentar» dentro del teléfono.</div></div></div></div>`;
+  if(p.k==='order') return phead(p)+`<div class="ptabs" role="tablist">${FLOWS.map((f,i)=>`<button role="tab" aria-selected="${i===0}" data-tab="${i}">${f[0]}</button>`).join('')}</div><div class="pnl tabBody"></div><div class="foot">Fuente: reunión del 20 de octubre con desarrollo. Los datos marcados «Recomendado» o «Por definir» deben validarse.</div>`;
   if(p.k==='dec') return phead(p)+`<div class="pnl"><div class="list">${DEC.map(([s,t,o])=>`<div class="item">${tag(s)}<span>${t}</span><small>${o}</small></div>`).join('')}</div></div>`;
-  if(p.k==='refs') return phead(p)+`<div class="pnl"><div class="grid">${REFS.map(([t,u,s])=>`<a class="card" href="${u}" target="_blank" rel="noopener"><h3>${t}</h3><p>${s}</p></a>`).join('')}</div></div>`;
   if(p.k==='sim') return phead(p)+`<div class="pnl simSlot"></div>`;
   return phead(p);
 }
 function tabHTML(p,i){
-  if(i===0) return `<div class="use"><div class="pv mainpv"${p.ph.html?' style="height:852px"':''}>${p.ph.html?p.ph.html():screenHTML(p.ph.states,{pb:p.ph.pb})}</div><div class="legend"><h3>Anatomía</h3><p class="foot" style="margin:-6px 0 12px">Toca un elemento para verlo en el prototipo.</p><ol>${p.pins.map(([,n,l])=>`<li data-n="${n}" tabindex="0"><span class="pn">${n}</span>${l}</li>`).join('')}</ol>${p.play?'<div class="chips"><button class="lnk bPlay" type="button">Ver la carga normal</button><span class="tag neutral playlab">Listo</span></div>':''}${p.ph.html?'<div class="chips"><button class="lnk critReset" type="button">Reiniciar demo</button></div><div class="note"><b>!</b> Toca el ícono para reintentar.</div>':''}</div></div>`;
-  if(i===1) return `<div class="specs">${p.specs.map(([v,l,d])=>`<div class="spec"><b>${v}</b><span>${l}</span><p>${d}</p></div>`).join('')}</div><div class="foot">* Valor del prototipo o provisional, por validar con datos reales.</div>`;
-  return `<h2>Decisiones</h2><div class="list" style="margin-bottom:24px">${p.dec.map(([s,t])=>`<div class="item">${tag(s)}<span>${t}</span></div>`).join('')}</div><h2>Recursos</h2><div class="links"><a class="lnk" href="${FIG+p.fig}" target="_blank" rel="noopener">Frame en Figma ↗</a><a class="lnk" href="#/fallar/casos">Prototipo interactivo</a>${p.rel.map(r=>{const q=PG.find(x=>x.id===r);return `<a class="lnk" href="${pageLink(q)}">${q.t}</a>`}).join('')}</div>`;
+  if(i===0) return `<div class="use"><div class="pv mainpv"${p.ph.html?' style="height:852px"':''}>${p.ph.html?p.ph.html():(p.ph.gen?gScreenHTML(p.ph.states):screenHTML(p.ph.states,{pb:p.ph.pb}))}</div><div class="legend"><h3>Anatomía</h3><p class="foot" style="margin:-6px 0 12px">Toca un elemento para verlo en el prototipo.</p><ol>${p.pins.map(([,n,l])=>`<li data-n="${n}" tabindex="0"><span class="pn">${n}</span>${l}</li>`).join('')}</ol>${p.play?'<div class="chips"><button class="lnk bPlay" type="button">Ver la carga normal</button><span class="tag neutral playlab">Listo</span></div>':''}${p.ph.html?'<div class="chips"><button class="lnk critReset" type="button">Reiniciar demo</button></div><div class="note"><b>!</b> Toca el ícono para reintentar.</div>':''}</div></div>`;
+  if(i===1) return `<div class="specs">${p.specs.map(([v,l,d,st,im])=>`<div class="spec"><b>${v}</b><span>${l}</span><p>${d}</p>${st?`<div class="sp2">${tag(st)}</div>`:''}${im?`<div class="im"><h4>¿Qué implica para desarrollo? <span class="tag prop">Propuesto</span></h4><p>${im}</p></div>`:''}</div>`).join('')}</div><div class="foot">* Valor del prototipo o provisional, por validar con datos reales.</div>`;
+  return `<h2>Decisiones</h2><div class="list" style="margin-bottom:24px">${p.dec.map(([s,t])=>`<div class="item">${tag(s)}<span>${t}</span></div>`).join('')}</div><h2>Recursos</h2><div class="links">${p.fig?`<a class="lnk" href="${FIG+p.fig}" target="_blank" rel="noopener">Frame en Figma ↗</a>`:''}<a class="lnk" href="#/producto/casos">Prototipo interactivo</a>${p.rel.map(r=>{const q=PG.find(x=>x.id===r);return `<a class="lnk" href="${pageLink(q)}">${q.t}</a>`}).join('')}</div>`;
 }
 function addPins(sec,p){
   const scr=sec.querySelector('.mainpv .scr'); if(!scr) return;
@@ -920,8 +1189,8 @@ function playLoad(sec,p){
   const scr=sec.querySelector('.mainpv .scr'); if(!scr) return;
   (scr._t||[]).forEach(clearTimeout); scr._t=[];
   scr.querySelectorAll('.pinbox').forEach(x=>x.remove());
-  const L={dash:600,carr:500,acts:800,breb:1000,mov:1500,prod:2000};
-  const set=(m,st)=>{const el=scr.querySelector(`[data-m="${m}"]`);if(!el)return;el.dataset.state=st;el.innerHTML=modInner(m,st);el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');};
+  const L=p.ph.gen?{g1:600,g2:900,g3:1300,g4:1800}:{dash:600,carr:500,acts:800,breb:1000,mov:1500,prod:2000};
+  const set=(m,st)=>{const el=scr.querySelector(`[data-m="${m}"]`);if(!el)return;el.dataset.state=st;el.innerHTML=(p.ph.gen?gInner:modInner)(m,st);el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');};
   const lab=sec.querySelector('.playlab'); if(lab) lab.textContent='Cargando…';
   const pv=sec.querySelector('.mainpv'); if(pv&&pv.scrollTo) pv.scrollTo({top:0,behavior:'auto'});
   Object.keys(L).forEach(m=>set(m,'skeleton'));
@@ -964,6 +1233,72 @@ function mountProg(sec){
   sec.querySelectorAll('input[name=pspeed]').forEach(r=>r.onchange=play);
   play();
 }
+function mountProg0(sec){
+  const q=x=>sec.querySelector(x),lab=q('.g0lab'),scr=q('.mainpv .scr'); let T=[];
+  const set=(m,st)=>{const el=scr.querySelector(`[data-m="${m}"]`);if(!el)return;el.dataset.state=st;el.innerHTML=gInner(m,st);el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');};
+  const mark=(k,v)=>{const li=q(`.g0o li[data-s="${k}"]`);if(li)li.dataset.k=v;};
+  function play(){
+    T.forEach(clearTimeout);T=[];lab.textContent='Cargando…';
+    set('g1','skeleton');set('g2','loaded');set('g3','skeleton');set('g4','skeleton');
+    ['a','b'].forEach(k=>mark(k,'pend'));mark('e','done');
+    const at=(ms,f)=>T.push(setTimeout(f,ms));
+    at(0,()=>mark('a','run'));
+    at(900,()=>{mark('a','done');set('g1','loaded');mark('b','run');});
+    at(1900,()=>set('g3','loaded'));
+    at(2500,()=>{set('g4','loaded');mark('b','done');lab.textContent='Listo';});
+  }
+  q('.g0play').onclick=play; play();
+}
+function mountErrw(sec){
+  const bs=[...sec.querySelectorAll('.dqb')],cs=[...sec.querySelectorAll('.pcard[data-f]')];
+  bs.forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';bs.forEach(x=>x.setAttribute('aria-pressed','false'));cs.forEach(c=>c.classList.remove('hot','dim'));if(on)return;b.setAttribute('aria-pressed','true');cs.forEach(c=>c.classList.add(c.dataset.f===b.dataset.a?'hot':'dim'));});
+}
+function mountErrt(sec){
+  const q=x=>sec.querySelector(x),scr=q('.mainpv .scr'),lab=q('.elab');
+  let ty=0,T=[],tick=0;const opt={fail:false,fast:false,hide:false};
+  const k=()=>opt.fast?0.3:1;
+  const clear=()=>{T.forEach(clearTimeout);T=[];clearInterval(tick);};
+  const at=(ms,f)=>T.push(setTimeout(f,ms*k()));
+  const el=m=>scr.querySelector(`[data-m="${m}"]`);
+  const set=(m,s)=>{const e=el(m);if(!e)return;e.dataset.state=s;e.innerHTML=gInner(m,s);e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap');};
+  const net=()=>scr.querySelector('.gnet');
+  const shake=()=>{const b=el('g3').querySelector('.cbtn');if(b)b.classList.add('shake');};
+  el('g3').classList.add('gcol');
+  function showBanner(){if(net())return;const d=document.createElement('div');d.className='gnet';d.setAttribute('role','status');d.innerHTML=`<span class="gnt">Sin conexión</span><button class="gnb" type="button">${ic('update')}<span>Reintentar</span></button>`;scr.appendChild(d);void d.offsetWidth;d.classList.add('on');}
+  function loadAll(){GM.forEach(m=>set(m,'skeleton'));at(600,()=>set('g1','loaded'));at(900,()=>set('g2','loaded'));at(1300,()=>set('g3','loaded'));at(1800,()=>set('g4','loaded'));}
+  function play(){
+    clear();const n=net();if(n)n.remove();el('g3').classList.remove('gone');
+    if(ty===2){GM.forEach(m=>set(m,'loaded'));lab.textContent='Con conexión';at(900,()=>{showBanner();lab.textContent='Sin conexión: se conservan los datos previos';});return;}
+    GM.forEach(m=>set(m,'skeleton'));lab.textContent='Cargando…';
+    at(600,()=>set('g1','loaded'));at(900,()=>set('g2','loaded'));at(1800,()=>set('g4','loaded'));
+    if(ty===0)at(1300,()=>{set('g3','error');lab.textContent='Error: el servicio respondió con un error';});
+    if(ty===1){const t0=performance.now();tick=setInterval(()=>{const v=Math.min(7,(performance.now()-t0)/1000/k());lab.textContent=`Esperando respuesta… ${v.toFixed(1).replace('.',',')} s de 7 s*`;},100);at(7000,()=>{clearInterval(tick);set('g3','error');lab.textContent='Sin respuesta a los 7 s*: pasa al error';});}
+    if(ty===3)at(1300,()=>{if(opt.hide){el('g3').classList.add('gone');lab.textContent='Sin datos: la sección se oculta';}else{set('g3','empty');lab.textContent='Sin datos: el módulo se muestra vacío';}});
+  }
+  function retryModule(){
+    const b=el('g3').querySelector('.cbtn');if(b)b.classList.add('ld');
+    at(500,()=>{set('g3','skeleton');lab.textContent='Reintentando…';
+      if(ty===1&&opt.fail)at(7000,()=>{set('g3','error');shake();lab.textContent='Sigue sin respuesta: error otra vez';});
+      else at(1400,()=>{if(opt.fail){set('g3','error');shake();lab.textContent='El reintento falló: sigue el error';}else{set('g3','loaded');lab.textContent='Cargó correctamente';}});});
+  }
+  function retryNet(){
+    const n=net();if(!n)return;const b=n.querySelector('.gnb');b.classList.add('ld');n.querySelector('.gnt').textContent='Reconectando…';
+    at(1200,()=>{if(opt.fail){n.querySelector('.gnt').textContent='Sin conexión';b.classList.remove('ld');n.classList.add('shake');setTimeout(()=>n.classList.remove('shake'),450);lab.textContent='Sigue sin conexión';}
+      else{n.classList.remove('on');setTimeout(()=>n.remove(),300);lab.textContent='Conexión recuperada: se actualizan los módulos';loadAll();at(2000,()=>{lab.textContent='Todo cargado';});}});
+  }
+  scr.addEventListener('click',e=>{if(e.target.closest('.gnb'))return retryNet();if(e.target.closest('.cbtn')&&ty<=1&&el('g3').dataset.state==='error')retryModule();});
+  function panel(){
+    const t=ETY[ty];q('.et').textContent=t.n;q('.etag').innerHTML=tag(t.st);
+    q('.efacts').innerHTML=t.f.map(([l,x])=>`<div class="pb"><div><h4>${l}</h4><p>${x}</p></div></div>`).join('');q('.ehint').textContent=t.hint;
+    q('.eopts').innerHTML=(ty===3?`<label class="opt"><input type="radio" name="evh${sec.id}" value="0" ${opt.hide?'':'checked'}><span>Mostrar el módulo vacío</span></label><label class="opt"><input type="radio" name="evh${sec.id}" value="1" ${opt.hide?'checked':''}><span>Ocultar la sección</span></label>`:`<label class="opt"><input type="checkbox" class="efail" ${opt.fail?'checked':''}><span>Que el reintento falle<small>Para ver qué pasa si el problema continúa.</small></span></label>`)+`<label class="opt"><input type="checkbox" class="efast" ${opt.fast?'checked':''}><span>Reproducir rápido<small>Acorta los tiempos, incluido el de 7 s*.</small></span></label>`;
+    const f=q('.efail');if(f)f.onchange=()=>{opt.fail=f.checked;};
+    sec.querySelectorAll(`input[name="evh${sec.id}"]`).forEach(r=>r.onchange=()=>{opt.hide=r.value==='1';play();});
+    q('.efast').onchange=e=>{opt.fast=e.target.checked;play();};
+  }
+  sec.querySelectorAll('.errsel button').forEach(b=>b.onclick=()=>{ty=+b.dataset.i;sec.querySelectorAll('.errsel button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));panel();play();});
+  q('.eplay').onclick=play;
+  panel();autoWhenVisible(sec,play);
+}
 function showTab(sec,p,i){
   sec.querySelectorAll('.ptabs button').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.tab===i)));
   sec.querySelector('.tabBody').innerHTML=tabHTML(p,i); if(i===0) addPins(sec,p);
@@ -975,8 +1310,11 @@ function mountSec(sec,p){
   if(p.k==='phone'){showTab(sec,p,0);sec.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>showTab(sec,p,+b.dataset.tab));}
   if(p.k==='sim') sec.querySelector('.simSlot').appendChild(holder.querySelector('.lab'));
   if(p.k==='cases') mountCases(sec);
-  if(p.k==='chk'){const bx=[...sec.querySelectorAll('.ck input')],u=()=>{const n=bx.filter(b=>b.checked).length;sec.querySelector('.ckcount').textContent=`${n} de ${bx.length} completados`;sec.querySelector('.pfill').style.width=(n/bx.length*100)+'%';};bx.forEach(b=>b.onchange=u);u();}
+  if(p.k==='manual'){const bx=[...sec.querySelectorAll('.ck input')],u=()=>{const n=bx.filter(b=>b.checked).length;sec.querySelector('.ckcount').textContent=`${n} de ${bx.length} completados`;sec.querySelector('.pfill').style.width=(n/bx.length*100)+'%';};bx.forEach(b=>b.onchange=u);u();}
   if(p.k==='prog') mountProg(sec);
+  if(p.k==='prog0') mountProg0(sec);
+  if(p.k==='errw') mountErrw(sec);
+  if(p.k==='errt') mountErrt(sec);
   if(p.k==='order'){const so=i=>{sec.querySelectorAll('.ptabs button').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.tab===i)));sec.querySelector('.tabBody').innerHTML=flowHTML(FLOWS[i][1])};so(0);sec.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>so(+b.dataset.tab));}
   if(p.k==='btn'){const b=sec.querySelector('.bdemo');b.onclick=()=>{if(b.getAttribute('aria-busy')==='true')return;b.setAttribute('aria-busy','true');b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';setTimeout(()=>{b.removeAttribute('aria-busy');b.textContent='Pagar'},2000)}}
 }
@@ -987,14 +1325,14 @@ function spy(){
   document.querySelectorAll('.sec').forEach(x=>io.observe(x));
 }
 function render(){
-  const {c,s}=route(); const ch=CH.find(x=>x.id===c);
-  if(c!==cur){
+  const {c,s,v}=route(); const ch=CH.find(x=>x.id===c); const key=c+'/'+(v||'');
+  if(key!==cur){
     const lab=document.querySelector('.lab'); if(lab&&lab.parentElement!==holder) holder.appendChild(lab);
-    cur=c; drawChrome(c,s);
-    $('main').innerHTML=ch?chapterHTML(ch):homeHTML();
-    if(ch) ch.secs.forEach(id=>mountSec(document.getElementById('s-'+id),secOf(id)));
+    cur=key; drawChrome(c,s,v);
+    $('main').innerHTML=ch?chapterHTML(ch,v):homeHTML();
+    if(ch) secsOf(ch,v).forEach(id=>mountSec(document.getElementById('s-'+id),secOf(id)));
     spy();
-  } else drawChrome(c,s);
+  } else drawChrome(c,s,v);
   const t=s&&document.getElementById('s-'+s);
   if(t&&t.scrollIntoView) t.scrollIntoView(); else window.scrollTo(0,0);
   document.title=(ch?ch.q:'Guía de Skeleton views')+' | Guía de Skeleton views';
