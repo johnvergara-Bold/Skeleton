@@ -589,6 +589,10 @@ a.card:hover{border-color:var(--line)}
 .tlr>p{margin:0;font-size:14px;color:var(--muted)}
 .mnr a,.note a{color:#0A53A5;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.tls{grid-template-columns:1fr;gap:12px}.tlm{display:none}}
+.fbtns{display:flex;flex-wrap:wrap;gap:10px}
+.fbtn{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 14px;border-radius:100px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--brand)}
+.fbtn:hover{background:var(--chip)}
+.fbtn svg{flex:none}
 </style>
 </head>
 <body>
@@ -750,6 +754,7 @@ const PG=[
  {id:'casos',a:'fallar',t:'Casos de error · Home de Cuenta',st:'P',k:'cases',s:'Elige un caso y pruébalo en el home completo: carga, error, reintento y pull-to-refresh.'},
  {id:'por-que',a:'empezar',t:'Por qué cargamos así',k:'why',nohead:true,s:'El problema que resuelve la guía y las palabras que usamos.'},
  stub('actualizacion','estados','Actualización','P','Pull-to-refresh con indicador nativo; después, los módulos muestran skeleton.',['Indicador nativo','Skeleton tras refrescar','Aviso si falla']),
+ {id:'recursos',t:'Recursos',k:'res',s:'Diseños de Banking en Figma.',links:[['Empty state','https://www.figma.com/design/7JBlk7qLM6FCUPyKX6gqVM/Super-app-2.0?node-id=9188-14814&t=SvblBz9MN0iEAL81-4'],['Skeleton','https://www.figma.com/design/7JBlk7qLM6FCUPyKX6gqVM/Super-app-2.0?node-id=9188-14814&t=SvblBz9MN0iEAL81-4']]},
  {id:'progresivas',a:'llegar',t:'Cargas progresivas · Home de Cuenta',st:'P',k:'prog',s:'El orden de carga del home de Cuenta, etapa por etapa.'},
  stub('imagenes','patrones','Imágenes e íconos','P','Placeholder mientras carga y fallback si falla.',['Placeholder','Fallback','Tamaño reservado']),
  {id:'controles',a:'patrones',t:'Botones y listas',st:'P',k:'btn',s:'Loader dentro del botón y scroll infinito.'},
@@ -831,7 +836,7 @@ const TH={idea:'<circle cx="22" cy="22" r="7" opacity=".5"/><rect x="36" y="18" 
  refresh:'<path d="M84 34a28 28 0 1 0 4 20" fill="none" stroke-width="3.5" stroke-linecap="round" style="stroke:currentColor"/><path d="M88 18v18H70" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:currentColor"/>',
  ctx:'<rect x="18" y="16" width="48" height="48" rx="12" opacity=".25"/><rect x="48" y="26" width="48" height="48" rx="12" opacity=".5"/>',
  gen:'<rect x="16" y="18" width="88" height="10" rx="5" opacity=".3"/><rect x="16" y="38" width="88" height="10" rx="5" opacity=".2"/><rect x="16" y="58" width="56" height="10" rx="5" opacity=".2"/>'};
-const THK={manual:'check','por-que':'ctx','por-producto':'flow',principios:'idea','progresivas-general':'steps',tiempos:'time','error-mostrar':'crit','tipos-error':'err2','cuando-error':'time',mensajes:'idea',animacion:'anim',layout:'lay',skeleton:'sk',contenido:'ok',casos:'err2','carga-lenta':'slow','sin-conexion':'off',actualizacion:'refresh',progresivas:'steps',imagenes:'img',playground:'play',reintento:'refresh',controles:'btn',orden:'flow',checklist:'check',decisiones:'list',referentes:'refs'};
+const THK={recursos:'ctx',manual:'check','por-que':'ctx','por-producto':'flow',principios:'idea','progresivas-general':'steps',tiempos:'time','error-mostrar':'crit','tipos-error':'err2','cuando-error':'time',mensajes:'idea',animacion:'anim',layout:'lay',skeleton:'sk',contenido:'ok',casos:'err2','carga-lenta':'slow','sin-conexion':'off',actualizacion:'refresh',progresivas:'steps',imagenes:'img',playground:'play',reintento:'refresh',controles:'btn',orden:'flow',checklist:'check',decisiones:'list',referentes:'refs'};
 const thumb=id=>`<div class="th"><svg width="120" height="84" viewBox="0 0 120 84" fill="#6C759F" style="color:#6C759F">${TH[THK[id]||id]||TH.gen}</svg></div>`;
 const CH=[
  {id:'porque',n:'Por qué cargamos así',q:'¿Por qué cargamos así?',d:'El problema que resuelve la guía y las palabras que usamos.',secs:['por-que'],nocards:true},
@@ -839,7 +844,7 @@ const CH=[
  {id:'anatomia',n:'Anatomía de una carga',q:'¿Cómo es una carga, paso a paso?',d:'Del orden de carga al contenido final: skeleton, tiempos y transición.',secs:['progresivas-general','skeleton','animacion','tiempos','contenido','layout','controles','imagenes']},
  {id:'fallar',n:'Fallar y recuperar',q:'¿Qué pasa si algo falla y cómo se recupera?',d:'Qué error mostrar, cómo se ve cada tipo y cómo se recupera la persona.',secs:['error-mostrar','tipos-error','cuando-error','mensajes','actualizacion']},
  {id:'construir',n:'Construir',q:'¿Cómo se implementa?',d:'Manual del proceso y registro de decisiones.',secs:['manual','decisiones']},
- {id:'producto',n:'Aplicación por producto',q:'¿Cómo se aplica en cada producto?',d:'El detalle de cada vertical: Banking, Pagos y Crédito.',secs:['progresivas','casos'],nocards:true,verts:[{id:'banking',n:'Banking',secs:['progresivas','casos']},{id:'pagos',n:'Pagos',secs:[]},{id:'credito',n:'Crédito',secs:[]}]}];
+ {id:'producto',n:'Aplicación por producto',q:'¿Cómo se aplica en cada producto?',d:'El detalle de cada vertical: Banking, Pagos y Crédito.',secs:['recursos','progresivas','casos'],nocards:true,verts:[{id:'banking',n:'Banking',secs:['recursos','progresivas','casos']},{id:'pagos',n:'Pagos',secs:[]},{id:'credito',n:'Crédito',secs:[]}]}];
 const CHOF=Object.fromEntries(CH.flatMap(c=>c.secs.map(x=>[x,c.id])));
 const CHK={porque:'ctx',producto:'flow',definir:'idea',anatomia:'sk',fallar:'err2',construir:'check'};
 const secOf=id=>PG.find(p=>p.id===id);
@@ -866,6 +871,7 @@ function homeHTML(){
   return banner('Guía de Skeleton views',`Cómo cargamos, fallamos y reintentamos en la Super App, contado en ${['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'][CH.length]} capítulos.`)+
   `<div class="pnl"><div class="grid">${CH.map((x,i)=>`<a class="card" href="#/${x.id}">${thumb(CHK[x.id])}<span class="tag neutral">${i} · ${x.n}</span><h3 style="margin-top:10px">${x.q}</h3><p>${x.d}</p>${statusBar(x.secs.map(secOf))}</a>`).join('')}</div></div>`;
 }
+const FIGI='<svg viewBox="0 0 38 57" width="14" height="20" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>';
 const vchips=(x,v)=>`<nav class="vchips" aria-label="Verticales de producto">${x.verts.map(z=>`<a class="vchip${z.id===v?' on':''}" href="#/${x.id}/${z.id}"${z.id===v?' aria-current="page"':''}>${z.n}</a>`).join('')}</nav>`;
 function chapterHTML(x,v){
   const i=CH.indexOf(x),ps=secsOf(x,v).map(secOf),nx=CH[i+1];
@@ -893,7 +899,7 @@ const CASES2=[
   specs:[['Pantalla completa','Alcance del error','Reemplaza la pantalla cuando falla un servicio sin el que no se puede armar el contenido.'],['Toda la pantalla','¿Qué recarga el reintento?','Al tocar el ícono gira, y si responde vuelve el skeleton de toda la pantalla y luego el contenido.'],['2 líneas','Mensaje','Texto centrado de dos líneas; el del ejemplo es provisional y está por cerrar.'],['Navegación','Barra inferior','La barra de navegación sigue visible mientras el error está en pantalla.'],['Información del depósito','Servicio de ejemplo','Es el caso típico: sin ella no hay saldo ni accesos rápidos.']],
   dec:[['A','Error general si falla el servicio de depósitos'],['P','Aplica también si falla la información del depósito'],['P','El reintento recarga toda la pantalla'],['D','Texto del mensaje']],fig:'6972-27514',rel:['sin-conexion','tiempos']}];
 function casesHTML(p){
-  return phead(p)+`<div class="seg casesel" role="group" aria-label="Caso de error">${CASES2.map((c,i)=>`<button type="button" data-ci="${i}" aria-pressed="false">${c.label}</button>`).join('')}</div><div class="chips cmeta" style="margin:0 0 4px"></div><div class="ptabs" role="tablist">${['Uso','Especificaciones','Estado y recursos'].map((t,i)=>`<button role="tab" aria-selected="${i===0}" data-tab="${i}">${t}</button>`).join('')}</div><div class="pnl tabBody"></div>`;
+  return phead(p)+`<div class="seg casesel" role="group" aria-label="Caso de error">${CASES2.map((c,i)=>`<button type="button" data-ci="${i}" aria-pressed="false">${c.label}</button>`).join('')}</div><div class="chips cmeta" style="margin:0 0 4px"></div><div class="ptabs" role="tablist">${['Uso','Especificaciones'].map((t,i)=>`<button role="tab" aria-selected="${i===0}" data-tab="${i}">${t}</button>`).join('')}</div><div class="pnl tabBody"></div>`;
 }
 function mountCases(sec){
   let ci=0,ti=0; const q=x=>sec.querySelector(x); const C=()=>CASES2[ci];
@@ -999,7 +1005,6 @@ function mountCases(sec){
     q('.cmeta').innerHTML=`<span class="tag neutral">${c.type}</span>${tag(c.st)}`;
     if(ti===0) use(c);
     else if(ti===1) q('.tabBody').innerHTML=`<div class="specs">${c.specs.map(([v,l,d])=>`<div class="spec"><b>${v}</b><span>${l}</span><p>${d}</p></div>`).join('')}</div><div class="foot">* Valor del prototipo o provisional, por validar con datos reales.</div>`;
-    else q('.tabBody').innerHTML=`<h2>Decisiones</h2><div class="list" style="margin-bottom:24px">${c.dec.map(([st,x])=>`<div class="item">${tag(st)}<span>${x}</span></div>`).join('')}</div><h2>Recursos</h2><div class="links">${c.fig?`<a class="lnk" href="${FIG+c.fig}" target="_blank" rel="noopener">Frame en Figma ↗</a>`:''}${c.rel.map(r=>{const x=secOf(r);return `<a class="lnk" href="${pageLink(x)}">${x.t}</a>`}).join('')}</div>`;
   }
   sec.querySelectorAll('.casesel button').forEach(b=>b.onclick=()=>{ci=+b.dataset.ci;render();});
   sec.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{ti=+b.dataset.tab;render();});
@@ -1084,6 +1089,7 @@ function pageHTML(p){
     return phead(p)+`<div class="pnl"><ol class="tlv">${N.map((n,i)=>`<li class="tls"><div class="tll"><span class="tli"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[i]}</svg></span><div><small>Etapa ${i+1}</small><b>${n}</b></div></div><div class="tlm" aria-hidden="true"><i class="tld"></i></div><div class="tlr">${D[i]}</div></li>`).join('')}</ol>
       <div class="note"><b>?</b> <span><b style="color:inherit">Si algo no está cubierto,</b> pregunta en el canal del equipo y deja la decisión registrada en el ${lk('decisiones','Registro de decisiones')}.</span></div></div>`;
   }
+  if(p.k==='res') return phead(p)+`<div class="pnl"><div class="fbtns">${p.links.map(([t,u])=>`<a class="fbtn" href="${u}" target="_blank" rel="noopener">${FIGI}<span>${t}</span></a>`).join('')}</div></div>`;
   if(p.k==='stub') return phead(p)+`<div class="pnl"><h2>Incluirá</h2><div class="chips" style="margin-top:0">${p.c.map(c=>`<span class="tag neutral">${c}</span>`).join('')}</div><div class="stub">Ejemplo visual por agregar</div></div>`;
   if(p.k==='prin'){const P=[
    ['Estructura al instante',1,'Al abrir una pantalla, muestra de inmediato su estructura: los títulos de cada sección y sus skeletons. Nada en blanco y sin loaders que tapen toda la pantalla.','Con la estructura a la vista, la persona sabe que la app respondió y qué va a aparecer. La espera se siente más corta.','Pintar títulos y skeletons sin esperar a ningún servicio. Los títulos van solo en los módulos con título propio; el saldo, por ejemplo, queda fuera.','Al abrir el inicio, «Movimientos» y «Más opciones» se leen desde el primer instante, cada uno con su skeleton.'],
