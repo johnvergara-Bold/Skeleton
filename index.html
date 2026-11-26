@@ -1074,7 +1074,7 @@ function pageHTML(p){
   if(p.k==='manual'){
     const lk=(id,t)=>{const q=secOf(id);return q?`<a href="${pageLink(q)}">${t}</a>`:t;};
     const IC=['<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/>','<rect x="3" y="12" width="8" height="8" rx="2"/><rect x="13" y="12" width="8" height="8" rx="2"/><rect x="8" y="4" width="8" height="8" rx="2"/>','<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'];
-    const F=[['Servicio que lo alimenta',' y de qué depende.'],['Etapa en la que carga',' (1, 2...) y si va en paralelo.'],['Si es crítico',' (sin él no hay pantalla) o no.'],['Cuántos elementos trae normalmente', (para dimensionar el skeleton).']];
+    const F=[['Servicio que lo alimenta',' y de qué depende.'],['Etapa en la que carga',' (1, 2...) y si va en paralelo.'],['Si es crítico',' (sin él no hay pantalla) o no.'],['Cuántos elementos trae',' normalmente (para dimensionar el skeleton).']];
     const R=[['A','Cada módulo tiene su propio estado: cargando, listo, error y vacío.'],
       ['A',`Usar el componente estándar de skeleton y el de error con reintento. ${lk('error-mostrar','Ver ¿Qué error mostrar?')}`],
       ['A','Cargar primero lo que otros servicios necesitan; lo independiente, en paralelo.'],
