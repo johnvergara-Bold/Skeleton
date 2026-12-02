@@ -593,6 +593,16 @@ a.card:hover{border-color:var(--line)}
 .fbtn{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 14px;border-radius:100px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--brand)}
 .fbtn:hover{background:var(--chip)}
 .fbtn svg{flex:none}
+.ptx{display:flex;flex-direction:column;gap:18px;min-width:0}
+/* Tarjetas de error: encabezado arriba, pantalla a la izquierda y texto a la derecha */
+.pg2 .pcard .pbody{flex-direction:row;align-items:flex-start;gap:24px}
+.pg2 .pcard .fvis{flex:none;padding:0;background:none;justify-content:flex-start}
+.pg2 .pcard .gmini{width:170px;height:364px}
+.pg2 .pcard .gscale{transform:scale(.4326)}
+.pg2 .pcard .ptx{flex:1;padding-top:12px}
+.pg2 .pcard[data-f=full] .gmini{background:#fff}
+.pg2 .pcard[data-f=full] .scr.gen.gfull{background:#fff}
+@media(max-width:560px){.pg2 .pcard .pbody{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -1118,7 +1128,7 @@ function pageHTML(p){
         ['Error en el módulo','A',mini(wErr),[['¿Cuándo?','Cuando la pantalla se puede usar sin ese módulo.'],['¿Qué ve?','El aviso de error ocupa el lugar del módulo, con su reintento.'],['¿Y el resto de la pantalla?','La pantalla sigue funcionando.']]],
         ['Pantalla completa','P',mini(null,'','full'),[['¿Cuándo?','Cuando la pantalla no se puede armar sin ese módulo.'],['¿Qué ve?','El aviso reemplaza la pantalla, con un reintento que la recarga completa.'],['¿Y la navegación?','La barra de navegación sigue visible.']]]];
       return phead(p)+`<div class="pnl"><div class="dq"><b>¿La pantalla se puede usar sin este módulo?</b><div class="dqo"><button class="dqb" type="button" data-a="mod" aria-pressed="false"><i class="tag ok">Sí</i>Error en el módulo</button><button class="dqb" type="button" data-a="full" aria-pressed="false"><i class="tag bad">No</i>Error crítico a pantalla completa</button></div><div class="foot" style="margin:10px 0 0">${tag('D')} La clasificación de cada módulo la confirman producto y tech.</div></div>
-      <div class="pg2" style="margin-top:20px">${F.map(([t,st,v,bl],i)=>`<article class="pcard" data-f="${['mod','full'][i]}"><div class="pch"><h3>${t}</h3>${tag(st)}</div><div class="pbody"><div class="fvis">${v}</div>${bl.map(([l,x])=>B(l,x)).join('')}</div></article>`).join('')}</div></div>`;
+      <div class="pg2" style="margin-top:20px">${F.map(([t,st,v,bl],i)=>`<article class="pcard" data-f="${['mod','full'][i]}"><div class="pch"><h3>${t}</h3>${tag(st)}</div><div class="pbody"><div class="fvis">${v}</div><div class="ptx">${bl.map(([l,x])=>B(l,x)).join('')}</div></article>`).join('')}</div></div>`;
     }
     if(p.k==='errt'){
       return phead(p)+`<div class="pnl"><div class="seg casesel errsel" role="group" aria-label="Tipo de error">${ETY.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${t.n}</button>`).join('')}</div><div class="use"><div class="pv mainpv">${gScreenHTML({g1:'skeleton',g2:'skeleton',g3:'skeleton',g4:'skeleton'})}</div><div class="legend errlg"><div class="eh"><h3 class="et"></h3><span class="etag"></span></div><div class="chips" style="margin:0 0 14px"><button class="lnk eplay" type="button">Reproducir</button><span class="tag neutral elab">Listo</span></div><div class="fb4 efacts"></div><p class="ehint"></p><div class="eopts"></div><div class="foot">* Cifra de ejemplo; se define con datos reales. Cuándo se dispara cada tipo: <a href="#/fallar/cuando-error">ver Cuándo ocurre cada error</a>.</div></div></div></div>`;
